@@ -1,0 +1,48 @@
+# Carte : modpack nomade
+
+Label: wayfinder:map
+
+## Destination
+
+Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) : mécaniques de jeu tranchées, découpage en mods maison indépendants (chacun activable/absent sans casse) avec leurs contrats d'interopérabilité, et configuration des mods tiers (structures, Mob Champions) — prête à être implémentée mod par mod. Le code des mods n'est pas dans cette carte.
+
+## Notes
+
+- Langue : français pour spec, tickets et glossaire ; identifiants techniques en anglais (`map_waypoint`, `life_crystal`…).
+- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Difficulté de structure, Mémoire de réapparition, Dépouillement).
+- Skills à appeler pour les tickets grilling : `grilling` + `domain-modeling`.
+- Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
+- Préférences permanentes :
+  - Le solo est la cible d'équilibrage ; le multi ne doit jamais être requis pour finir.
+  - Chaque mod maison doit pouvoir être absent sans casser les autres.
+  - Garde-fou : aucune mécanique n'interdit de bâtir ; elles rendent le nomadisme plus rentable.
+- Acquis du cadrage (prémisses, non re-litigées) :
+  - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
+  - Portail de l'End **déjà complet** à la génération ; lancer des yeux de l'Ender désactivé.
+  - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
+  - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort, Dépouillement et Chefs restent actifs.
+  - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 5 / 3 emplacements (facile / normal / difficile).
+  - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche du plus récent le remplace.
+  - **Dépouillement** : structure visitée ou coffre isolé utilisé (y compris ceux du joueur) vidé quand on s'en éloigne d'environ 2000 blocs.
+  - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
+  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions.
+
+## Decisions so far
+
+<!-- une ligne par ticket résolu -->
+
+## Not yet specified
+
+- **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
+- **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
+- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées.
+- **Nether et End** : le Dépouillement et la Mémoire de réapparition s'appliquent-ils hors Overworld, et comment.
+- **Distribution du modpack** : format (Modrinth/CurseForge), licences des mods tiers, versionnage.
+- **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
+
+## Out of scope
+
+- Réanimation par un coéquipier en multi : abandonnée par choix de design (l'utilisateur n'aime plus l'idée).
+- Don de cœurs entre joueurs : remplacé par les Cœurs max partagés.
+- Choix des mods de structures : déjà réglé par l'utilisateur (la liste est une donnée d'entrée).
+- Implémentation des mods : au-delà de la destination (la carte s'arrête à la spec).
