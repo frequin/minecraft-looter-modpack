@@ -14,14 +14,14 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
   - Le solo est la cible d'équilibrage ; le multi ne doit jamais être requis pour finir.
-  - Chaque mod maison doit pouvoir être absent sans casser les autres.
+  - Aucun mod maison n'en cite un autre : chacun fonctionne et peut se publier seul, et peut être absent sans casser les autres. Les liens vivent dans la Couche d'intégration (datapack conditionnel, sans code).
   - Garde-fou : aucune mécanique n'interdit de bâtir ; elles rendent le nomadisme plus rentable.
 - Acquis du cadrage (prémisses, non re-litigées) :
   - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
   - Portail de l'End **déjà complet** à la génération ; lancer des yeux de l'Ender désactivé.
-  - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
+  - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : paisible 0,5 · facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
   - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort, Dépouillement et Chefs restent actifs.
-  - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 5 / 3 emplacements (facile / normal / difficile).
+  - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
   - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche du plus récent le remplace.
   - **Dépouillement** : structure visitée ou coffre isolé utilisé (y compris ceux du joueur) vidé quand on s'en éloigne d'environ 2000 blocs.
   - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
@@ -37,12 +37,14 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Socle technique mort, Cœurs max, Capsule et réapparition](issues/06-socle-technique-mort-coeurs-capsule-respawn.md) : tout est faisable en mods maison (aucun mod tiers adapté) ; Cœurs max en demi-cœurs stockés côté serveur, Capsule attachée au joueur, Mémoire par interception du point de réapparition.
 - [Socle technique du Dépouillement](issues/05-socle-technique-depouillement.md) : faisable en mod maison (détection de structure vanilla, suivi par dimension, vidage différé au chargement des chunks) ; Lootr incompatible, à ne pas inclure.
 - [Inventaire des coffres par structure](issues/03-inventaire-coffres-structures.md) : tableau par mod ; nombre de coffres de 1 à plusieurs centaines (formule à plafonner) ; MTR remplace le fort vanilla et RS ajoute des forts Nether/End ; AdoraBuild non inventorié.
+- [Règles des Cœurs max partagés](issues/07-regles-coeurs-max.md) : toute mort coûte 0,5 / 0,5 / 1 / 2 ; Cristal de vie uniquement fabriqué (pomme dorée enchantée), cible 3 à 4 par partie ; à 0 toute l'équipe en spectateur, levable par commande op ; mod autonome.
+- [Règles de la Capsule](issues/08-regles-capsule.md) : 9 / 9 / 5 / 3 emplacements libres, conteneurs interdits ; panneau dans l'écran d'inventaire + `/capsule`, sans touche ; emplacements en trop verrouillés en dépôt ; Jalons et Cristaux empilables par 16.
 
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
-- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées.
+- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées avec les mods de structures (cible : 3 à 4 Cristaux de vie).
 - **Nether et End** : le Dépouillement et la Mémoire de réapparition s'appliquent-ils hors Overworld, et comment.
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.

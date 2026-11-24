@@ -12,3 +12,5 @@ Quelle Difficulté de structure (1 à 5 → 10/25/50/75/100 %) pour chaque type 
 ## Contexte
 
 Surfacé par Inventaire des coffres par structure : `n` va de 1 à plusieurs centaines ; la formule donne des taux minuscules sur les grandes structures → plafonner `n`, ne compter que certaines loot tables, ou injecter par loot table plutôt que par coffre. Exclure les tables vides/rebut. AdoraBuild n'est pas inventorié.
+
+Surfacé par Règles des Cœurs max partagés : aucun Cristal de vie dans les coffres. Trancher en revanche si certaines structures donnent davantage son ingrédient (pomme dorée enchantée), et mesurer sa fréquence.

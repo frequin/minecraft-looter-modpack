@@ -27,7 +27,7 @@ Plafond de santé commun à toute l'équipe ; il baisse à chaque mort et la par
 _Avoid_: vie, PV, santé max individuelle
 
 **Cristal de vie**:
-Objet rare qui rend un cœur aux Cœurs max.
+Objet fabriqué à partir d'un ingrédient rare trouvé en explorant ; le consommer rend un cœur aux Cœurs max.
 _Avoid_: cœur, réceptacle
 
 **Capsule**:
@@ -44,3 +44,9 @@ _Avoid_: oubli, reset, purge
 
 **Rayon de dépouillement**:
 Distance (de l'ordre de 2000 blocs) au-delà de laquelle un lieu quitté est dépouillé.
+
+## Composition du modpack
+
+**Couche d'intégration**:
+Ensemble des réglages du modpack qui relient entre eux des mods qui s'ignorent.
+_Avoid_: mod de liaison, bibliothèque commune
