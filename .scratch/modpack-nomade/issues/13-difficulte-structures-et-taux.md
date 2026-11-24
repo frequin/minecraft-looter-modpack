@@ -8,3 +8,7 @@ Blocked by: 03, 11
 ## Question
 
 Quelle Difficulté de structure (1 à 5 → 10/25/50/75/100 %) pour chaque type de structure de l'inventaire, quels coffres comptent (tous ou seulement les « rares »), et quels taux par coffre en découlent ?
+
+## Contexte
+
+Surfacé par Inventaire des coffres par structure : `n` va de 1 à plusieurs centaines ; la formule donne des taux minuscules sur les grandes structures → plafonner `n`, ne compter que certaines loot tables, ou injecter par loot table plutôt que par coffre. Exclure les tables vides/rebut. AdoraBuild n'est pas inventorié.

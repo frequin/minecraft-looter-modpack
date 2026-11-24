@@ -31,13 +31,20 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 
 <!-- une ligne par ticket résolu -->
 
+- [Capacités de Mob Champions](issues/02-mob-champions-capacites.md) : ~1 % réglable par poids ; butin maison possible par datapack (`<rang>_generic_loot`) ; pas de groupes ; Chef détectable via l'effet `mobchampions:<rang>_champion_effect`.
+- [Compatibilité Fabric 26.3 des mods tiers](issues/01-compat-mods-tiers.md) : les 12 mods existent en 26.3 ; licence de MoogsOceanStructures à clarifier ; MoogsTemplesReimagined remplace le fort et Moog's Structure Lib touche sa localisation.
+- [Socle technique de la Carte du fort](issues/04-socle-technique-carte-du-fort.md) : tout est faisable (injection loot par événement Fabric, carte localisée au premier usage, portail pré-rempli par mixin, lancer des yeux bloqué) ; attention à la recopie de loot de Repurposed Structures.
+- [Socle technique mort, Cœurs max, Capsule et réapparition](issues/06-socle-technique-mort-coeurs-capsule-respawn.md) : tout est faisable en mods maison (aucun mod tiers adapté) ; Cœurs max en demi-cœurs stockés côté serveur, Capsule attachée au joueur, Mémoire par interception du point de réapparition.
+- [Socle technique du Dépouillement](issues/05-socle-technique-depouillement.md) : faisable en mod maison (détection de structure vanilla, suivi par dimension, vidage différé au chargement des chunks) ; Lootr incompatible, à ne pas inclure.
+- [Inventaire des coffres par structure](issues/03-inventaire-coffres-structures.md) : tableau par mod ; nombre de coffres de 1 à plusieurs centaines (formule à plafonner) ; MTR remplace le fort vanilla et RS ajoute des forts Nether/End ; AdoraBuild non inventorié.
+
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
 - **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées.
 - **Nether et End** : le Dépouillement et la Mémoire de réapparition s'appliquent-ils hors Overworld, et comment.
-- **Distribution du modpack** : format (Modrinth/CurseForge), licences des mods tiers, versionnage.
+- **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
 
 ## Out of scope
