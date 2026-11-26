@@ -35,15 +35,19 @@ Réserve personnelle à faible capacité dont le contenu survit à la mort.
 _Avoid_: réserve, coffre de mort, inventaire lié
 
 **Mémoire de réapparition**:
-Les trois derniers points de réapparition définis par le joueur, parmi lesquels le jeu choisit où il réapparaît.
+Les trois derniers lieux de réapparition distincts définis par le joueur ; il réapparaît au plus récent encore utilisable.
 _Avoid_: historique de spawn, respawn multiple
 
 **Dépouillement**:
-Vidage définitif des coffres d'une structure visitée, ou d'un coffre isolé utilisé, une fois que le joueur s'en est assez éloigné.
+Vidage définitif d'un Conteneur manipulé, une fois que tous les joueurs s'en sont assez éloignés.
 _Avoid_: oubli, reset, purge
 
+**Conteneur manipulé**:
+Conteneur ouvert, rempli ou vidé depuis son dernier Dépouillement (ou depuis toujours) ; lui seul peut être dépouillé.
+_Avoid_: coffre visité, conteneur entamé, coffre isolé
+
 **Rayon de dépouillement**:
-Distance (de l'ordre de 2000 blocs) au-delà de laquelle un lieu quitté est dépouillé.
+Distance (de l'ordre de 2000 blocs) au-delà de laquelle un Conteneur manipulé est dépouillé.
 
 ## Composition du modpack
 

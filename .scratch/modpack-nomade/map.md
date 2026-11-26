@@ -9,7 +9,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 ## Notes
 
 - Langue : français pour spec, tickets et glossaire ; identifiants techniques en anglais (`map_waypoint`, `life_crystal`…).
-- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Difficulté de structure, Mémoire de réapparition, Dépouillement).
+- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Difficulté de structure, Mémoire de réapparition, Dépouillement, Conteneur manipulé).
 - Skills à appeler pour les tickets grilling : `grilling` + `domain-modeling`.
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
@@ -22,8 +22,8 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
   - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : paisible 0,5 · facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
   - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort, Dépouillement et Chefs restent actifs.
   - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
-  - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche du plus récent le remplace.
-  - **Dépouillement** : structure visitée ou coffre isolé utilisé (y compris ceux du joueur) vidé quand on s'en éloigne d'environ 2000 blocs.
+  - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche d'un point mémorisé le remplace (voir Règles de la Mémoire de réapparition).
+  - **Dépouillement** : tout Conteneur manipulé est vidé quand on s'en éloigne d'environ 2000 blocs (voir Règles du Dépouillement).
   - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
   - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions.
 
@@ -39,13 +39,15 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Inventaire des coffres par structure](issues/03-inventaire-coffres-structures.md) : tableau par mod ; nombre de coffres de 1 à plusieurs centaines (formule à plafonner) ; MTR remplace le fort vanilla et RS ajoute des forts Nether/End ; AdoraBuild non inventorié.
 - [Règles des Cœurs max partagés](issues/07-regles-coeurs-max.md) : toute mort coûte 0,5 / 0,5 / 1 / 2 ; Cristal de vie uniquement fabriqué (pomme dorée enchantée), cible 3 à 4 par partie ; à 0 toute l'équipe en spectateur, levable par commande op ; mod autonome.
 - [Règles de la Capsule](issues/08-regles-capsule.md) : 9 / 9 / 5 / 3 emplacements libres, conteneurs interdits ; panneau dans l'écran d'inventaire + `/capsule`, sans touche ; emplacements en trop verrouillés en dépôt ; Jalons et Cristaux empilables par 16.
+- [Règles de la Mémoire de réapparition](issues/09-regles-memoire-reapparition.md) : lit, ancre et `/spawnpoint` ; un point à moins de 256 blocs (réglable) d'un point mémorisé le remplace ; réapparition au plus récent valide ; Mémoire unique toutes dimensions ; aucun lien avec le Dépouillement.
+- [Règles du Dépouillement](issues/10-regles-depouillement.md) : suit les Conteneurs manipulés (ouverts ou modifiés par tout moyen), pas les structures ; vidés quand aucun joueur en ligne n'est à moins de 2000 blocs (Nether ×8, End gelé) ; coffre de l'Ender autorisé.
 
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
 - **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées avec les mods de structures (cible : 3 à 4 Cristaux de vie).
-- **Nether et End** : le Dépouillement et la Mémoire de réapparition s'appliquent-ils hors Overworld, et comment.
+- **Nether et End** : le Dépouillement s'applique-t-il hors Overworld, et comment (la Mémoire de réapparition couvre déjà toutes les dimensions).
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
 
