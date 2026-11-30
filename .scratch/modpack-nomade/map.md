@@ -42,12 +42,13 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Règles de la Mémoire de réapparition](issues/09-regles-memoire-reapparition.md) : lit, ancre et `/spawnpoint` ; un point à moins de 256 blocs (réglable) d'un point mémorisé le remplace ; réapparition au plus récent valide ; Mémoire unique toutes dimensions ; aucun lien avec le Dépouillement.
 - [Règles du Dépouillement](issues/10-regles-depouillement.md) : suit les Conteneurs manipulés (ouverts ou modifiés par tout moyen), pas les structures ; vidés quand aucun joueur en ligne n'est à moins de 2000 blocs (Nether ×8, End gelé) ; coffre de l'Ender autorisé.
 - [Recette de la Carte du fort](issues/11-recette-carte-du-fort.md) : 8 Jalons génériques autour d'une carte vierge ; la carte vise le fort à portail de l'Overworld le plus proche du lieu de première utilisation (tag réglable) et se recopie ; portail vanilla, sans pré-remplissage (12 yeux avec MoogsTemplesReimagined).
+- [Échange des Jalons en double](issues/12-echange-doublons-jalons.md) : 1 Jalon → 1 pomme dorée enchantée, offre garantie chez chaque marchand ambulant (1 échange, JSON + mixin dans le mod de la Carte du fort) ; ni conversion en Cristal ni en œil, le Nether reste obligatoire.
 
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
-- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées avec les mods de structures (cible : 3 à 4 Cristaux de vie). Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
+- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées (coffres des mods de structures + échange au marchand ambulant) ; 3 à 4 Cristaux de vie par partie est un indicateur de rareté, pas une contrainte. Valider le prix de l'échange Jalon → pomme. Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
 - **Nether et End** : le Dépouillement s'applique-t-il hors Overworld, et comment (la Mémoire de réapparition couvre déjà toutes les dimensions).
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.

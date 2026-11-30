@@ -9,7 +9,7 @@ Carte qui mène au fort de l'End le plus proche ; seul moyen fiable de le locali
 _Avoid_: carte au trésor, carte d'explorateur
 
 **Jalon**:
-Objet trouvé dans les coffres des structures ; huit Jalons autour d'une carte vierge forment la Carte du fort.
+Objet trouvé dans les coffres des structures ; huit Jalons autour d'une carte vierge forment la Carte du fort, et le marchand ambulant en accepte un contre une pomme dorée enchantée.
 _Avoid_: fragment, morceau, pièce de carte
 
 **Difficulté de structure**:
