@@ -18,7 +18,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
   - Garde-fou : aucune mécanique n'interdit de bâtir ; elles rendent le nomadisme plus rentable.
 - Acquis du cadrage (prémisses, non re-litigées) :
   - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
-  - Portail de l'End **déjà complet** à la génération ; lancer des yeux de l'Ender désactivé.
+  - Lancer des yeux de l'Ender désactivé (recette gardée). ~~Portail de l'End déjà complet à la génération~~ : prémisse révoquée par Recette de la Carte du fort, le portail reste vanilla.
   - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : paisible 0,5 · facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
   - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort, Dépouillement et Chefs restent actifs.
   - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
@@ -41,12 +41,13 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Règles de la Capsule](issues/08-regles-capsule.md) : 9 / 9 / 5 / 3 emplacements libres, conteneurs interdits ; panneau dans l'écran d'inventaire + `/capsule`, sans touche ; emplacements en trop verrouillés en dépôt ; Jalons et Cristaux empilables par 16.
 - [Règles de la Mémoire de réapparition](issues/09-regles-memoire-reapparition.md) : lit, ancre et `/spawnpoint` ; un point à moins de 256 blocs (réglable) d'un point mémorisé le remplace ; réapparition au plus récent valide ; Mémoire unique toutes dimensions ; aucun lien avec le Dépouillement.
 - [Règles du Dépouillement](issues/10-regles-depouillement.md) : suit les Conteneurs manipulés (ouverts ou modifiés par tout moyen), pas les structures ; vidés quand aucun joueur en ligne n'est à moins de 2000 blocs (Nether ×8, End gelé) ; coffre de l'Ender autorisé.
+- [Recette de la Carte du fort](issues/11-recette-carte-du-fort.md) : 8 Jalons génériques autour d'une carte vierge ; la carte vise le fort à portail de l'Overworld le plus proche du lieu de première utilisation (tag réglable) et se recopie ; portail vanilla, sans pré-remplissage (12 yeux avec MoogsTemplesReimagined).
 
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), localisation FR/EN.
-- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées avec les mods de structures (cible : 3 à 4 Cristaux de vie).
+- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées avec les mods de structures (cible : 3 à 4 Cristaux de vie). Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
 - **Nether et End** : le Dépouillement s'applique-t-il hors Overworld, et comment (la Mémoire de réapparition couvre déjà toutes les dimensions).
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
