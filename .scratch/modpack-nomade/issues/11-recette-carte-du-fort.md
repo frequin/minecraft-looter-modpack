@@ -27,7 +27,7 @@ Surfacé par Règles de la Capsule : les Jalons s'empilent par 16, seuls les ide
 
 **Yeux de l'Ender** : le lancer est bloqué, la recette est gardée (pour compléter le portail, et pour le coffre de l'Ender). Aucun autre usage n'est ajouté. Un fort trouvé par hasard reste valable : la carte est le seul moyen *fiable* de le localiser, pas un verrou.
 
-**Jalons** : génériques (un seul objet), sans exigence de diversité de structures et sans réglage pour ça. La variété d'exploration vient de la Difficulté de structure et du Dépouillement.
+**Jalons** : génériques (un seul objet), sans exigence de diversité de structures et sans réglage pour ça. La variété d'exploration vient de la Valeur de butin et du Dépouillement.
 
 **Recette** : façonnée à l'établi, une carte vierge au centre et 8 Jalons autour, emplacements interchangeables. Elle est en JSON, donc un datapack peut modifier le nombre ou le motif.
 

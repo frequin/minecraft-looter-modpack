@@ -12,9 +12,9 @@ _Avoid_: carte au trésor, carte d'explorateur
 Objet trouvé dans les coffres des structures ; huit Jalons autour d'une carte vierge forment la Carte du fort, et le marchand ambulant en accepte un contre une pomme dorée enchantée.
 _Avoid_: fragment, morceau, pièce de carte
 
-**Difficulté de structure**:
-Note de 1 à 5 attribuée à chaque type de structure, qui fixe ses chances de contenir un Jalon.
-_Avoid_: niveau, tier
+**Valeur de butin**:
+Note de 0 à 1 attribuée à chaque table de butin de coffre selon la richesse de ce qu'elle donne ; plus elle est haute, plus le coffre a de chances de contenir un Jalon.
+_Avoid_: rareté, tier, difficulté
 
 **Chef**:
 Mob errant renforcé, plus dangereux et au butin plus intéressant qu'un mob ordinaire.

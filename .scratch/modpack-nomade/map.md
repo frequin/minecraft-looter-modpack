@@ -9,7 +9,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 ## Notes
 
 - Langue : français pour spec, tickets et glossaire ; identifiants techniques en anglais (`map_waypoint`, `life_crystal`…).
-- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Difficulté de structure, Mémoire de réapparition, Dépouillement, Conteneur manipulé).
+- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Valeur de butin, Mémoire de réapparition, Dépouillement, Conteneur manipulé).
 - Skills à appeler pour les tickets grilling : `grilling` + `domain-modeling`.
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
@@ -43,6 +43,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Règles du Dépouillement](issues/10-regles-depouillement.md) : suit les Conteneurs manipulés (ouverts ou modifiés par tout moyen), pas les structures ; vidés quand aucun joueur en ligne n'est à moins de 2000 blocs (Nether ×8, End gelé) ; coffre de l'Ender autorisé.
 - [Recette de la Carte du fort](issues/11-recette-carte-du-fort.md) : 8 Jalons génériques autour d'une carte vierge ; la carte vise le fort à portail de l'Overworld le plus proche du lieu de première utilisation (tag réglable) et se recopie ; portail vanilla, sans pré-remplissage (12 yeux avec MoogsTemplesReimagined).
 - [Échange des Jalons en double](issues/12-echange-doublons-jalons.md) : 1 Jalon → 1 pomme dorée enchantée, offre garantie chez chaque marchand ambulant (1 échange, JSON + mixin dans le mod de la Carte du fort) ; ni conversion en Cristal ni en œil, le Nether reste obligatoire.
+- [Difficulté des structures et taux de Jalons](issues/13-difficulte-structures-et-taux.md) : plus de note par structure ; chaque loot table de coffre reçoit une Valeur de butin (0 à 1, calculée par barème, imposable par JSON) et chaque coffre tire `Pmax × valeur^γ` ; pas de mémoire par structure, coffres non comptés ; End et forts à 0 ; commande d'audit.
 
 ## Not yet specified
 
