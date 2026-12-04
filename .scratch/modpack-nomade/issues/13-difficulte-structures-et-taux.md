@@ -38,7 +38,7 @@ La Difficulté de structure est **abandonnée** au profit de la **Valeur de buti
 
 **Repurposed Structures** recopie le butin des mods dans ses tables : la table du Jalon va dans le tag `repurposed_structures:blacklisted_from_modded_loot_importing`. Les tables de RS reçoivent leur propre Valeur de butin.
 
-**Rythme visé** : 8 Jalons en 15 à 20 structures fouillées. À vérifier au playtest.
+**Rythme visé** : 8 Jalons en 15 à 20 structures fouillées. À vérifier au playtest. (Révisé par Rythme des Jalons : limite 10 % / 25 %, rythme en structures riches.)
 
 **Pommes dorées enchantées** : aucune loot table modifiée. Leur fréquence est mesurée au playtest (Équilibrage global).
 
