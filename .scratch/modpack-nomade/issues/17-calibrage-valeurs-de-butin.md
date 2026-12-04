@@ -4,6 +4,7 @@ Type: research
 Labels: wayfinder:research
 Status: open
 Blocked by: 13
+Assignee: Florent Requin (agent research)
 
 ## Question
 
