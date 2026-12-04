@@ -1,8 +1,10 @@
 # Règles du Dépouillement
 
+> **Hors périmètre** : Dépouillement supprimé du projet (voir Autres leviers nomades). Conservé pour mémoire.
+
 Type: grilling
 Labels: wayfinder:grilling
-Status: resolved
+Status: out-of-scope
 Blocked by: 05
 Assignee: Florent Requin
 

@@ -38,17 +38,6 @@ _Avoid_: réserve, coffre de mort, inventaire lié
 Les trois derniers lieux de réapparition distincts définis par le joueur ; il réapparaît au plus récent encore utilisable.
 _Avoid_: historique de spawn, respawn multiple
 
-**Dépouillement**:
-Vidage définitif d'un Conteneur manipulé, une fois que tous les joueurs s'en sont assez éloignés.
-_Avoid_: oubli, reset, purge
-
-**Conteneur manipulé**:
-Conteneur ouvert, rempli ou vidé depuis son dernier Dépouillement (ou depuis toujours) ; lui seul peut être dépouillé.
-_Avoid_: coffre visité, conteneur entamé, coffre isolé
-
-**Rayon de dépouillement**:
-Distance (de l'ordre de 2000 blocs) au-delà de laquelle un Conteneur manipulé est dépouillé.
-
 ## Composition du modpack
 
 **Couche d'intégration**:

@@ -9,7 +9,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 ## Notes
 
 - Langue : français pour spec, tickets et glossaire ; identifiants techniques en anglais (`map_waypoint`, `life_crystal`…).
-- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Valeur de butin, Mémoire de réapparition, Dépouillement, Conteneur manipulé).
+- Vocabulaire : [GLOSSARY.md](../../GLOSSARY.md) fait foi (Jalon, Carte du fort, Cœurs max, Cristal de vie, Capsule, Chef, Valeur de butin, Mémoire de réapparition, Couche d'intégration).
 - Skills à appeler pour les tickets grilling : `grilling` + `domain-modeling`.
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
@@ -20,12 +20,11 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
   - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
   - Lancer des yeux de l'Ender désactivé (recette gardée). ~~Portail de l'End déjà complet à la génération~~ : prémisse révoquée par Recette de la Carte du fort, le portail reste vanilla.
   - **Cœurs max partagés** : une valeur commune à toute l'équipe (départ et plafond 10). Perte par mort : paisible 0,5 · facile 0,5 · normal 1 · difficile 2. Partie terminée à 0.
-  - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort, Dépouillement et Chefs restent actifs.
+  - **Hardcore = mort vanilla** (mort → spectateur) : Cœurs max, Capsule et Mémoire de réapparition y sont inactifs ; Carte du fort et Chefs restent actifs.
   - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
   - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche d'un point mémorisé le remplace (voir Règles de la Mémoire de réapparition).
-  - **Dépouillement** : tout Conteneur manipulé est vidé quand on s'en éloigne d'environ 2000 blocs (voir Règles du Dépouillement).
   - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
-  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions.
+  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions. Boussole d'aventurier (Adventurer's Compass, mod de l'utilisateur, traité en tiers).
 
 ## Decisions so far
 
@@ -35,24 +34,22 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Compatibilité Fabric 26.3 des mods tiers](issues/01-compat-mods-tiers.md) : les 12 mods existent en 26.3 ; licence de MoogsOceanStructures à clarifier ; MoogsTemplesReimagined remplace le fort et Moog's Structure Lib touche sa localisation.
 - [Socle technique de la Carte du fort](issues/04-socle-technique-carte-du-fort.md) : tout est faisable (injection loot par événement Fabric, carte localisée au premier usage, portail pré-rempli par mixin, lancer des yeux bloqué) ; attention à la recopie de loot de Repurposed Structures.
 - [Socle technique mort, Cœurs max, Capsule et réapparition](issues/06-socle-technique-mort-coeurs-capsule-respawn.md) : tout est faisable en mods maison (aucun mod tiers adapté) ; Cœurs max en demi-cœurs stockés côté serveur, Capsule attachée au joueur, Mémoire par interception du point de réapparition.
-- [Socle technique du Dépouillement](issues/05-socle-technique-depouillement.md) : faisable en mod maison (détection de structure vanilla, suivi par dimension, vidage différé au chargement des chunks) ; Lootr incompatible, à ne pas inclure.
 - [Inventaire des coffres par structure](issues/03-inventaire-coffres-structures.md) : tableau par mod ; nombre de coffres de 1 à plusieurs centaines (formule à plafonner) ; MTR remplace le fort vanilla et RS ajoute des forts Nether/End ; AdoraBuild non inventorié.
 - [Règles des Cœurs max partagés](issues/07-regles-coeurs-max.md) : toute mort coûte 0,5 / 0,5 / 1 / 2 ; Cristal de vie uniquement fabriqué (pomme dorée enchantée), cible 3 à 4 par partie ; à 0 toute l'équipe en spectateur, levable par commande op ; mod autonome.
 - [Règles de la Capsule](issues/08-regles-capsule.md) : 9 / 9 / 5 / 3 emplacements libres, conteneurs interdits ; panneau dans l'écran d'inventaire + `/capsule`, sans touche ; emplacements en trop verrouillés en dépôt ; Jalons et Cristaux empilables par 16.
-- [Règles de la Mémoire de réapparition](issues/09-regles-memoire-reapparition.md) : lit, ancre et `/spawnpoint` ; un point à moins de 256 blocs (réglable) d'un point mémorisé le remplace ; réapparition au plus récent valide ; Mémoire unique toutes dimensions ; aucun lien avec le Dépouillement.
-- [Règles du Dépouillement](issues/10-regles-depouillement.md) : suit les Conteneurs manipulés (ouverts ou modifiés par tout moyen), pas les structures ; vidés quand aucun joueur en ligne n'est à moins de 2000 blocs (Nether ×8, End gelé) ; coffre de l'Ender autorisé.
+- [Règles de la Mémoire de réapparition](issues/09-regles-memoire-reapparition.md) : lit, ancre et `/spawnpoint` ; un point à moins de 256 blocs (réglable) d'un point mémorisé le remplace ; réapparition au plus récent valide ; Mémoire unique toutes dimensions.
 - [Recette de la Carte du fort](issues/11-recette-carte-du-fort.md) : 8 Jalons génériques autour d'une carte vierge ; la carte vise le fort à portail de l'Overworld le plus proche du lieu de première utilisation (tag réglable) et se recopie ; portail vanilla, sans pré-remplissage (12 yeux avec MoogsTemplesReimagined).
 - [Échange des Jalons en double](issues/12-echange-doublons-jalons.md) : 1 Jalon → 1 pomme dorée enchantée, offre garantie chez chaque marchand ambulant (1 échange, JSON + mixin dans le mod de la Carte du fort) ; ni conversion en Cristal ni en œil, le Nether reste obligatoire.
 - [Difficulté des structures et taux de Jalons](issues/13-difficulte-structures-et-taux.md) : plus de note par structure ; chaque loot table de coffre reçoit une Valeur de butin (0 à 1, calculée par barème, imposable par JSON) et chaque coffre tire `Pmax × valeur^γ` ; pas de mémoire par structure, coffres non comptés ; End et forts à 0 ; commande d'audit.
 - [Chefs : taux et butin](issues/14-chefs-taux-et-butin.md) : ~1 % de Chefs errants (4 rangs, renforts exclus, pas d'infested) ; aucun Jalon ; pomme dorée enchantée 5/15/40/100 % par rang ; élytre retirée ; pure config Mob Champions dans la Couche d'intégration.
 - [Calibrage des Valeurs de butin](issues/17-calibrage-valeurs-de-butin.md) : référence `end_city_treasure`, `Pmax` 0,5, `γ` 2, barème en équivalent diamants, 67 valeurs imposées proposées ; le rythme visé et la limite de doublons à 5 % sont incompatibles (≈ 24 structures riches pour 8 Jalons) ; filtrer par type de conteneur, pas par nom de table.
+- [Autres leviers nomades](issues/15-autres-leviers-nomades.md) : Boussole d'aventurier retenue (mod tiers, réglage à son ticket) ; Dépouillement supprimé sans remplacement ; Lootr reste exclu ; autres pistes écartées.
 
 ## Not yet specified
 
 - **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
-- **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, lieux bientôt dépouillés, Jalons manquants), signalement des Chefs (annonce et Glowing de Mob Champions), localisation FR/EN.
+- **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, Jalons manquants), signalement des Chefs (annonce et Glowing de Mob Champions), localisation FR/EN.
 - **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées (coffres des mods de structures, échange au marchand ambulant, butin des Chefs) ; 3 à 4 Cristaux de vie par partie est un indicateur de rareté, pas une contrainte. Valider le prix de l'échange Jalon → pomme. Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
-- **Nether et End** : le Dépouillement s'applique-t-il hors Overworld, et comment (la Mémoire de réapparition couvre déjà toutes les dimensions).
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
 - **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
 
@@ -60,5 +57,6 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 
 - Réanimation par un coéquipier en multi : abandonnée par choix de design (l'utilisateur n'aime plus l'idée).
 - Don de cœurs entre joueurs : remplacé par les Cœurs max partagés.
+- Dépouillement ([Socle technique](issues/05-socle-technique-depouillement.md), [Règles](issues/10-regles-depouillement.md)) : abandonné par choix de design, sans remplacement (voir Autres leviers nomades).
 - Choix des mods de structures : déjà réglé par l'utilisateur (la liste est une donnée d'entrée).
 - Implémentation des mods : au-delà de la destination (la carte s'arrête à la spec).

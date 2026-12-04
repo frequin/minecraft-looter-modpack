@@ -1,8 +1,10 @@
 # Socle technique du Dépouillement
 
+> **Hors périmètre** : Dépouillement supprimé du projet (voir Autres leviers nomades). Conservé pour mémoire.
+
 Type: research
 Labels: wayfinder:research
-Status: resolved
+Status: out-of-scope
 
 ## Question
 
