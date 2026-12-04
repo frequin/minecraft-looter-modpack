@@ -14,7 +14,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
   - Le solo est la cible d'équilibrage ; le multi ne doit jamais être requis pour finir.
-  - Aucun mod maison n'en cite un autre : chacun fonctionne et peut se publier seul, et peut être absent sans casser les autres. Les liens vivent dans la Couche d'intégration (datapack conditionnel, sans code).
+  - Aucun mod maison n'en cite un autre : chacun fonctionne et peut se publier seul, et peut être absent sans casser les autres. Les liens vivent dans la Couche d'intégration (datapack conditionnel et fichiers de config livrés, sans code).
   - Garde-fou : aucune mécanique n'interdit de bâtir ; elles rendent le nomadisme plus rentable.
 - Acquis du cadrage (prémisses, non re-litigées) :
   - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
@@ -24,7 +24,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
   - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
   - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche d'un point mémorisé le remplace (voir Règles de la Mémoire de réapparition).
   - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
-  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions. Boussole d'aventurier (Adventurer's Compass, mod de l'utilisateur, traité en tiers).
+  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions. Boussole d'aventurier (Adventurer's Compass, mod de l'utilisateur, traité en tiers ; on peut le modifier pour faciliter son réglage).
 
 ## Decisions so far
 
@@ -45,6 +45,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Calibrage des Valeurs de butin](issues/17-calibrage-valeurs-de-butin.md) : référence `end_city_treasure`, `Pmax` 0,5, `γ` 2, barème en équivalent diamants, 67 valeurs imposées proposées ; le rythme visé et la limite de doublons à 5 % sont incompatibles (≈ 24 structures riches pour 8 Jalons) ; filtrer par type de conteneur, pas par nom de table.
 - [Autres leviers nomades](issues/15-autres-leviers-nomades.md) : Boussole d'aventurier retenue (mod tiers, réglage à son ticket) ; Dépouillement supprimé sans remplacement ; Lootr reste exclu ; autres pistes écartées.
 - [Rythme des Jalons](issues/18-rythme-des-jalons.md) : limite de doublons relâchée à 10 % (courantes, espacement ≤ 48 chunks) / 25 % (rares) ; rythme visé reformulé en 8 Jalons pour ~18 structures riches (~70 rencontrées) ; barème inchangé ; valeurs imposées régénérées par script comme point de départ ; `buried_treasure` 0,5.
+- [Intégration de la Boussole d'aventurier](issues/19-integration-boussole-aventurier.md) : forts masqués par tag ; recette mid game (coins : quartz du Nether et pépites d'or ; côtés : mosaïque de bambou, grès taillé, ardoise des abîmes taillée, briques du Nether taillées) ; coûts par défaut, 10 niveaux pour les structures riches (liste du script de calibrage, ×2 hors Overworld) ; la Couche d'intégration inclut les fichiers de config.
 
 ## Not yet specified
 

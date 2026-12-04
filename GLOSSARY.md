@@ -16,6 +16,10 @@ _Avoid_: fragment, morceau, pièce de carte
 Note de 0 à 1 attribuée à chaque table de butin de coffre selon la richesse de ce qu'elle donne ; plus elle est haute, plus le coffre a de chances de contenir un Jalon.
 _Avoid_: rareté, tier, difficulté
 
+**Boussole d'aventurier**:
+Boussole fabriquée qui, contre de l'expérience, mène à la structure choisie la plus proche que le joueur n'a pas encore visitée ; elle ne mène jamais à un fort.
+_Avoid_: boussole d'explorateur, localisateur
+
 **Chef**:
 Mob errant renforcé, plus dangereux et au butin plus intéressant qu'un mob ordinaire.
 _Avoid_: champion, élite, boss
