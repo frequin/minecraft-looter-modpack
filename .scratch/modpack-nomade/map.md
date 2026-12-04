@@ -24,7 +24,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
   - **Capsule** et **Mémoire de réapparition** individuelles par joueur. Capsule : 9 / 9 / 5 / 3 emplacements (paisible / facile / normal / difficile).
   - **Mémoire de réapparition** : 3 derniers points ; un nouveau point proche d'un point mémorisé le remplace (voir Règles de la Mémoire de réapparition).
   - Jalons et Cristaux de vie sont des objets ordinaires, soumis à la mort.
-  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsOceanStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. Chefs via Mob Champions. Boussole d'aventurier (Adventurer's Compass, mod de l'utilisateur, traité en tiers ; on peut le modifier pour faciliter son réglage).
+  - Mods de structures (liste non figée) : MoogsEndStructures, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsPaths, MoogsSoaringStructures, MoogsTemplesReimagined, MoogsVoyagerStructures, adorabuild-structures, repurposed_structures. MoogsOceanStructures retiré (licence ARR) : relancer le script de calibrage, dont les grands navires comptaient parmi les structures riches. Chefs via Mob Champions. Boussole d'aventurier (Adventurer's Compass, mod de l'utilisateur, traité en tiers ; on peut le modifier pour faciliter son réglage).
 
 ## Decisions so far
 
@@ -51,9 +51,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 
 ## Not yet specified
 
-- **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, Jalons manquants), signalement des Chefs (annonce et Glowing de Mob Champions), localisation FR/EN.
-- **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons (cible : ~18 structures riches, voir Rythme des Jalons) vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées (coffres des mods de structures, échange au marchand ambulant, butin des Chefs) ; 3 à 4 Cristaux de vie par partie est un indicateur de rareté, pas une contrainte. Valider le prix de l'échange Jalon → pomme. Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
-- **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
+<!-- vide : tout est ticketé ou hors périmètre -->
 
 ## Out of scope
 
@@ -62,3 +60,5 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - Dépouillement ([Socle technique](issues/05-socle-technique-depouillement.md), [Règles](issues/10-regles-depouillement.md)) : abandonné par choix de design, sans remplacement (voir Autres leviers nomades).
 - Choix des mods de structures : déjà réglé par l'utilisateur (la liste est une donnée d'entrée).
 - Implémentation des mods : au-delà de la destination (la carte s'arrête à la spec).
+- Équilibrage global par playtest (durée d'une partie, rythme réel des Jalons, fréquence des pommes dorées enchantées, prix de l'échange Jalon → pomme, coût des yeux de l'Ender) : demande les mods implémentés, donc au-delà de la spec ; les valeurs de départ sont fixées par les tickets de règles.
+- Distribution du modpack (Modrinth ou CurseForge, versionnage) : relève de la publication, pas de la spec.
