@@ -45,6 +45,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Échange des Jalons en double](issues/12-echange-doublons-jalons.md) : 1 Jalon → 1 pomme dorée enchantée, offre garantie chez chaque marchand ambulant (1 échange, JSON + mixin dans le mod de la Carte du fort) ; ni conversion en Cristal ni en œil, le Nether reste obligatoire.
 - [Difficulté des structures et taux de Jalons](issues/13-difficulte-structures-et-taux.md) : plus de note par structure ; chaque loot table de coffre reçoit une Valeur de butin (0 à 1, calculée par barème, imposable par JSON) et chaque coffre tire `Pmax × valeur^γ` ; pas de mémoire par structure, coffres non comptés ; End et forts à 0 ; commande d'audit.
 - [Chefs : taux et butin](issues/14-chefs-taux-et-butin.md) : ~1 % de Chefs errants (4 rangs, renforts exclus, pas d'infested) ; aucun Jalon ; pomme dorée enchantée 5/15/40/100 % par rang ; élytre retirée ; pure config Mob Champions dans la Couche d'intégration.
+- [Calibrage des Valeurs de butin](issues/17-calibrage-valeurs-de-butin.md) : référence `end_city_treasure`, `Pmax` 0,5, `γ` 2, barème en équivalent diamants, 67 valeurs imposées proposées ; le rythme visé et la limite de doublons à 5 % sont incompatibles (≈ 24 structures riches pour 8 Jalons) ; filtrer par type de conteneur, pas par nom de table.
 
 ## Not yet specified
 
