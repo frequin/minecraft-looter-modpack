@@ -14,7 +14,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - Tracker : markdown local (`.scratch/modpack-nomade/`). Recherches sur branches locales `research/<nom>`, jamais fusionnées.
 - Préférences permanentes :
   - Le solo est la cible d'équilibrage ; le multi ne doit jamais être requis pour finir.
-  - Aucun mod maison n'en cite un autre : chacun fonctionne et peut se publier seul, et peut être absent sans casser les autres. Les liens vivent dans la Couche d'intégration (datapack conditionnel et fichiers de config livrés, sans code).
+  - Aucun mod maison n'en cite un autre : chacun fonctionne et peut se publier seul, et peut être absent sans casser les autres. Les liens vivent dans la Couche d'intégration (jar de ressources seules `nomad_integration` à chargement conditionnel et fichiers de config livrés, sans code).
   - Garde-fou : aucune mécanique n'interdit de bâtir ; elles rendent le nomadisme plus rentable.
 - Acquis du cadrage (prémisses, non re-litigées) :
   - Objectif final : l'Ender Dragon. Le fort ne se trouve plus par les yeux de l'Ender mais par la **Carte du fort** = carte vierge au centre + 8 **Jalons**.
@@ -46,14 +46,13 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Autres leviers nomades](issues/15-autres-leviers-nomades.md) : Boussole d'aventurier retenue (mod tiers, réglage à son ticket) ; Dépouillement supprimé sans remplacement ; Lootr reste exclu ; autres pistes écartées.
 - [Rythme des Jalons](issues/18-rythme-des-jalons.md) : limite de doublons relâchée à 10 % (courantes, espacement ≤ 48 chunks) / 25 % (rares) ; rythme visé reformulé en 8 Jalons pour ~18 structures riches (~70 rencontrées) ; barème inchangé ; valeurs imposées régénérées par script comme point de départ ; `buried_treasure` 0,5.
 - [Intégration de la Boussole d'aventurier](issues/19-integration-boussole-aventurier.md) : forts masqués par tag ; recette mid game (coins : quartz du Nether et pépites d'or ; côtés : mosaïque de bambou, grès taillé, ardoise des abîmes taillée, briques du Nether taillées) ; coûts par défaut, 10 niveaux pour les structures riches (liste du script de calibrage, ×2 hors Overworld) ; la Couche d'intégration inclut les fichiers de config.
+- [Découpage en mods et contrats d'interop](issues/16-decoupage-mods-et-contrats.md) : 4 mods (`shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map` avec la Valeur de butin) ; aucun lien entre mods maison ; hardcore lu par chaque mod ; Couche d'intégration = jar de ressources seules (`nomad_integration`, conditions de chargement) + configs livrées.
 
 ## Not yet specified
 
-- **Réglages exposés** : quelles valeurs de chaque mod sont configurables (fichier de config, gamerule), et leurs valeurs par défaut par difficulté.
 - **Retour au joueur / UI** : messages, infobulles, HUD (Cœurs max partagés, Capsule, Jalons manquants), signalement des Chefs (annonce et Glowing de Mob Champions), localisation FR/EN.
 - **Équilibrage global** : durée cible d'une partie, rythme d'obtention des Jalons (cible : ~18 structures riches, voir Rythme des Jalons) vs perte de Cœurs max ; sans doute un playtest/prototype une fois les règles posées. Mesurer la fréquence des pommes dorées enchantées (coffres des mods de structures, échange au marchand ambulant, butin des Chefs) ; 3 à 4 Cristaux de vie par partie est un indicateur de rareté, pas une contrainte. Valider le prix de l'échange Jalon → pomme. Coût du second verrou : environ 11 yeux de l'Ender (12 avec MoogsTemplesReimagined), donc blazes au Nether et perles d'Ender.
 - **Distribution du modpack** : format (Modrinth/CurseForge), versionnage, permission pour MoogsOceanStructures (voir Compatibilité Fabric 26.3 des mods tiers).
-- **Assemblage de la spec finale** : forme du livrable (un document par mod ? une spec chapeau ?) une fois le découpage tranché.
 
 ## Out of scope
 
