@@ -4,7 +4,7 @@ Mod maison du modpack nomade. Minecraft Java 26.3, Fabric, Java 25. Ce document 
 
 ## Vocabulaire
 
-- **Carte du fort** : carte qui mène au fort de l'End le plus proche ; seul moyen fiable de le localiser. À éviter : carte au trésor, carte d'explorateur.
+- **Carte du fort** : carte qui mène au fort à portail de l'End le plus proche ; seul moyen fiable de le localiser. À éviter : carte au trésor, carte d'explorateur.
 - **Jalon** : objet trouvé dans les coffres des structures ; huit Jalons autour d'une carte vierge forment la Carte du fort, et le marchand ambulant en accepte un contre une pomme dorée enchantée. À éviter : fragment, morceau, pièce de carte.
 - **Valeur de butin** : note de 0 à 1 attribuée à chaque table de butin de coffre selon la richesse de ce qu'elle donne ; plus elle est haute, plus le coffre a de chances de contenir un Jalon. À éviter : rareté, tier, difficulté.
 - **Valeur calculée** : Valeur de butin tirée du barème, au chargement des données.

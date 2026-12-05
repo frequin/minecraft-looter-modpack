@@ -5,7 +5,7 @@ Modpack Minecraft (Fabric) qui pousse à jouer sans base fixe : on passe de stru
 ## Progression
 
 **Carte du fort**:
-Carte qui mène au fort de l'End le plus proche ; seul moyen fiable de le localiser.
+Carte qui mène au fort à portail de l'End le plus proche ; seul moyen fiable de le localiser.
 _Avoid_: carte au trésor, carte d'explorateur
 
 **Jalon**:
