@@ -50,6 +50,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Réglages exposés](issues/20-reglages-exposes.md) : gamerules namespacées pour l'équilibrage (cœurs en demi-cœurs, bornes 1–40), datapack pour le contenu et `loot_value_settings.json` (`Pmax`, `γ`, barème), aucun fichier de config ; défauts des mods = modpack ; commandes `/maxhearts get|set`, `/capsule`, `/lootvalue audit|export`.
 - [Retour au joueur / UI](issues/22-retour-joueur-ui.md) : mods maison requis côté client ; messages par mécanique (chat équipe pour Cœurs max, titre de fin de partie, messages Mémoire avec coordonnées) ; panneau de Capsule à cadenas ; marqueur œil sur la Carte du fort ; Chefs aux défauts Mob Champions ; `en_us` + `fr_fr`.
 - [Forme de la spec finale](issues/21-forme-spec-finale.md) : 6 documents autonomes dans `docs/spec/` (chapeau, 4 mods, intégration) au gabarit en 9 sections ; un dépôt GitHub par mod (`frequin/<id-kebab>`, MIT, squelette `adventurers-compass`), créé à l'implémentation ; ce repo = le modpack (`integration/`, `tools/calibrage/`) ; en fin de carte `.scratch/` sort du suivi et le dépôt distant est créé.
+- [Rédiger la spec de Cœurs max partagés](issues/23-spec-shared_max_hearts.md) : `docs/spec/shared_max_hearts.md` rédigée ; recette en forme et usage en 32 ticks choisis comme valeurs de départ.
 
 ## Not yet specified
 
