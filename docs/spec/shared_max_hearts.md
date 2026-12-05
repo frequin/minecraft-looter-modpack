@@ -1,5 +1,7 @@
 # Spec : Cœurs max partagés (`shared_max_hearts`)
 
+> **Copie figée.** La spec qui fait foi est désormais `docs/spec.md` dans le dépôt [`frequin/shared-max-hearts`](https://github.com/frequin/shared-max-hearts).
+
 Mod maison du modpack nomade. Minecraft Java 26.3, Fabric, Java 25. Ce document se suffit à lui-même : avec le glossaire, il permet d'implémenter le mod.
 
 ## Vocabulaire
