@@ -56,6 +56,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Rédiger la spec de Carte du fort](issues/26-spec-stronghold_map.md) : `docs/spec/stronghold_map.md` rédigée ; Jalon posé au déballage du conteneur (hors tables), conteneurs et forts par tags, format complet de `loot_value_settings.json`.
 - [Rédiger la spec de la Couche d'intégration](issues/27-spec-nomad_integration.md) : `docs/spec/nomad_integration.md` rédigée et script copié dans `tools/calibrage/` ; conditions au mod propriétaire + entrées optionnelles, fort du Nether RS exclu des Jalons, export des structures riches à scripter.
 - [Rédiger la spec chapeau](issues/28-spec-chapeau.md) : `docs/spec/README.md` rédigée ; specs cohérentes entre elles, « fort de l'End » précisé en « fort à portail de l'End » (glossaire et Carte du fort) ; exclus du modpack listés.
+- [Publier le dépôt du modpack](issues/29-publication-depot-modpack.md) : `.scratch/` retiré du suivi (historique gardé) ; dépôt public `frequin/minecraft-looter-modpack` créé, `master` seul poussé. Destination atteinte, carte close.
 
 ## Not yet specified
 
