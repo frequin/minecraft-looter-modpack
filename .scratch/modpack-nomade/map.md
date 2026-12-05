@@ -53,6 +53,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Rédiger la spec de Cœurs max partagés](issues/23-spec-shared_max_hearts.md) : `docs/spec/shared_max_hearts.md` rédigée ; recette en forme et usage en 32 ticks choisis comme valeurs de départ.
 - [Rédiger la spec de Capsule](issues/24-spec-death_capsule.md) : `docs/spec/death_capsule.md` rédigée ; tag `death_capsule:forbidden`, derniers emplacements verrouillés en premier, Maj+clic vers la Capsule en dernier recours.
 - [Rédiger la spec de Mémoire de réapparition](issues/25-spec-respawn_memory.md) : `docs/spec/respawn_memory.md` rédigée ; un nouveau point remplace tous les points dans le rayon, sortie de l'End comprise, import du point vanilla existant.
+- [Rédiger la spec de Carte du fort](issues/26-spec-stronghold_map.md) : `docs/spec/stronghold_map.md` rédigée ; Jalon posé au déballage du conteneur (hors tables), conteneurs et forts par tags, format complet de `loot_value_settings.json`.
 
 ## Not yet specified
 
