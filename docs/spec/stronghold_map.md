@@ -149,7 +149,7 @@ Fichier `data/stronghold_map/villager_trade/waypoint_for_enchanted_golden_apple.
 | `stronghold_map:waypoint_containers` | bloc | `minecraft:chest`, `minecraft:trapped_chest`, `minecraft:barrel` | blocs conteneurs qui peuvent recevoir un Jalon |
 | `stronghold_map:waypoint_container_entities` | type d'entité | `minecraft:chest_minecart` | entités conteneurs qui peuvent recevoir un Jalon |
 
-- Dans le modpack, la Couche d'intégration ajoute le fort de MoogsTemplesReimagined (`mtr:stronghold`) aux deux tags de structures, sous condition de chargement. Les forts du Nether et de l'End de Repurposed Structures ne sont pas des Forts visés.
+- Dans le modpack, la Couche d'intégration ajoute le fort de MoogsTemplesReimagined (`mtr:stronghold`) aux deux tags de structures, et le fort du Nether de Repurposed Structures (`repurposed_structures:stronghold_nether`) au tag d'exclusion, sous condition de chargement. Les forts du Nether et de l'End de Repurposed Structures ne sont pas des Forts visés.
 - Le Jalon n'est dans aucune table de butin : il est posé au déballage du conteneur (section 6). Un mod qui recopie le butin des tables vanilla dans ses propres tables (Repurposed Structures) ne peut donc pas le recopier. La Couche d'intégration l'ajoute quand même au tag d'exclusion de Repurposed Structures, par précaution.
 
 ## 4. Réglages
