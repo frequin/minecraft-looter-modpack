@@ -49,6 +49,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Découpage en mods et contrats d'interop](issues/16-decoupage-mods-et-contrats.md) : 4 mods (`shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map` avec la Valeur de butin) ; aucun lien entre mods maison ; hardcore lu par chaque mod ; Couche d'intégration = jar de ressources seules (`nomad_integration`, conditions de chargement) + configs livrées.
 - [Réglages exposés](issues/20-reglages-exposes.md) : gamerules namespacées pour l'équilibrage (cœurs en demi-cœurs, bornes 1–40), datapack pour le contenu et `loot_value_settings.json` (`Pmax`, `γ`, barème), aucun fichier de config ; défauts des mods = modpack ; commandes `/maxhearts get|set`, `/capsule`, `/lootvalue audit|export`.
 - [Retour au joueur / UI](issues/22-retour-joueur-ui.md) : mods maison requis côté client ; messages par mécanique (chat équipe pour Cœurs max, titre de fin de partie, messages Mémoire avec coordonnées) ; panneau de Capsule à cadenas ; marqueur œil sur la Carte du fort ; Chefs aux défauts Mob Champions ; `en_us` + `fr_fr`.
+- [Forme de la spec finale](issues/21-forme-spec-finale.md) : 6 documents autonomes dans `docs/spec/` (chapeau, 4 mods, intégration) au gabarit en 9 sections ; un dépôt GitHub par mod (`frequin/<id-kebab>`, MIT, squelette `adventurers-compass`), créé à l'implémentation ; ce repo = le modpack (`integration/`, `tools/calibrage/`) ; en fin de carte `.scratch/` sort du suivi et le dépôt distant est créé.
 
 ## Not yet specified
 
