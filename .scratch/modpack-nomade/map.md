@@ -48,6 +48,7 @@ Une **spec complète du modpack nomade** (Minecraft Java 26.3, Fabric, Java 25) 
 - [Intégration de la Boussole d'aventurier](issues/19-integration-boussole-aventurier.md) : forts masqués par tag ; recette mid game (coins : quartz du Nether et pépites d'or ; côtés : mosaïque de bambou, grès taillé, ardoise des abîmes taillée, briques du Nether taillées) ; coûts par défaut, 10 niveaux pour les structures riches (liste du script de calibrage, ×2 hors Overworld) ; la Couche d'intégration inclut les fichiers de config.
 - [Découpage en mods et contrats d'interop](issues/16-decoupage-mods-et-contrats.md) : 4 mods (`shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map` avec la Valeur de butin) ; aucun lien entre mods maison ; hardcore lu par chaque mod ; Couche d'intégration = jar de ressources seules (`nomad_integration`, conditions de chargement) + configs livrées.
 - [Réglages exposés](issues/20-reglages-exposes.md) : gamerules namespacées pour l'équilibrage (cœurs en demi-cœurs, bornes 1–40), datapack pour le contenu et `loot_value_settings.json` (`Pmax`, `γ`, barème), aucun fichier de config ; défauts des mods = modpack ; commandes `/maxhearts get|set`, `/capsule`, `/lootvalue audit|export`.
+- [Retour au joueur / UI](issues/22-retour-joueur-ui.md) : mods maison requis côté client ; messages par mécanique (chat équipe pour Cœurs max, titre de fin de partie, messages Mémoire avec coordonnées) ; panneau de Capsule à cadenas ; marqueur œil sur la Carte du fort ; Chefs aux défauts Mob Champions ; `en_us` + `fr_fr`.
 
 ## Not yet specified
 
