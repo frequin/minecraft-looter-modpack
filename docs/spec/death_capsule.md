@@ -1,5 +1,7 @@
 # Spec : Capsule (`death_capsule`)
 
+> **Copie figée.** La spec qui fait foi est désormais `docs/spec.md` dans le dépôt [`frequin/death-capsule`](https://github.com/frequin/death-capsule).
+
 Mod maison du modpack nomade. Minecraft Java 26.3, Fabric, Java 25. Ce document se suffit à lui-même : avec le glossaire, il permet d'implémenter le mod.
 
 ## Vocabulaire
