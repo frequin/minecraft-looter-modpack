@@ -1,0 +1,13 @@
+name = "AdoraBuild: Structures"
+filename = "adorabuild-structures-2.12.0-fabric-26.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rYlnn25U/versions/6sJ3mTz5/adorabuild-structures-2.12.0-fabric-26.3.jar"
+hash-format = "sha512"
+hash = "9f42665e294364ef02b585d05cb3e8c38f71700e910b207c3c78d7061014a189694f27daaa68a1e88046a2e881d5218ceae212bb853c578ec3d888ca70429ddc"
+
+[update]
+[update.modrinth]
+mod-id = "rYlnn25U"
+version = "6sJ3mTz5"

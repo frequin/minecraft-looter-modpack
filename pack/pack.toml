@@ -1,0 +1,13 @@
+name = "Nomad"
+author = "Florent Requin"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "cdd1a52c636951e8bf9d24db1404a719e1968131904ab32bf03713903d168bc1"
+
+[versions]
+fabric = "0.19.5"
+minecraft = "26.3"

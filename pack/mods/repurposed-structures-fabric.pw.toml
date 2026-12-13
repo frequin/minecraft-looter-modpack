@@ -1,0 +1,13 @@
+name = "Repurposed Structures - Fabric"
+filename = "repurposed_structures-7.8.6+26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/muf0XoRe/versions/y2QCI8Uh/repurposed_structures-7.8.6%2B26.3-fabric.jar"
+hash-format = "sha512"
+hash = "3174decfbd1f2534619920f45409a6c454513d1d07af504aae1ddbe97f263c96df4c5172da5c22351138e844bb7b2a8b569a3af526b5a856ff11c683af3edf18"
+
+[update]
+[update.modrinth]
+mod-id = "muf0XoRe"
+version = "y2QCI8Uh"

@@ -1,0 +1,61 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/adorabuild-structures.pw.toml"
+hash = "89259d7f94cd37c3e1a00311534ec3b6bd4029fbf7ddbc5fd219a7217cda2762"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "885cef171cd554df294b04f3076575912e2e13724e0cc25f2b914240e1198a33"
+metafile = true
+
+[[files]]
+file = "mods/mes-moogs-end-structures.pw.toml"
+hash = "af7b81e327aee4dc4b5f1eea5c3cbf34572bd3771d2cbae980e7b24ec507f7a6"
+metafile = true
+
+[[files]]
+file = "mods/midnightlib.pw.toml"
+hash = "f364f593df41130f37f525028432f9a3e1501e5781605482a1f28631cf807284"
+metafile = true
+
+[[files]]
+file = "mods/mmr-moogs-mineshafts-reimagined.pw.toml"
+hash = "6fb0bcf6c7f51b496102fbbdb9205f5f59ab5dc3bee29e213323f28f752b65b0"
+metafile = true
+
+[[files]]
+file = "mods/mns-moogs-nether-structures.pw.toml"
+hash = "b4d19ab49eb859813e0785cd9ce4bc1536c90ca20931645789c8397db93a98fd"
+metafile = true
+
+[[files]]
+file = "mods/mobchampions.pw.toml"
+hash = "36530e9bfcc780163c444654a64c2e7f2a038578a01d636dd9bb5fe49fff123f"
+metafile = true
+
+[[files]]
+file = "mods/moogs-structure-lib.pw.toml"
+hash = "8b68c532108d5cdfb74064065640b3bfa46c631de7286dcd05f66a641bdd1514"
+metafile = true
+
+[[files]]
+file = "mods/moogs-voyager-structures.pw.toml"
+hash = "5a25dcfd9397f40ce4daab3d15e328f20d915f58c18b7c5a5303257672315306"
+metafile = true
+
+[[files]]
+file = "mods/mss-moogs-soaring-structures.pw.toml"
+hash = "7cd37f7f47b141c9a5889660cb231e6b0705399b570ef9053a623af08f047b1a"
+metafile = true
+
+[[files]]
+file = "mods/mtr-moogs-temples-reimagined.pw.toml"
+hash = "4a495c7a86aa60a30e577c3b75ed4873b4a9c33d91e4a969e381e9f1933e183a"
+metafile = true
+
+[[files]]
+file = "mods/repurposed-structures-fabric.pw.toml"
+hash = "6bad4e378734884065b3a4a757c9b054e456952c76b7e85e10b4f2d725ebe2bc"
+metafile = true
