@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "nomad_integration",
+  "version": "0.1.0",
+  "name": "Nomad Integration",
+  "description": "Resource-only links between the mods of the nomad modpack. No code.",
+  "authors": [
+    "Florent Requin"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-resource-conditions-api-v1": "*"
+  }
+}

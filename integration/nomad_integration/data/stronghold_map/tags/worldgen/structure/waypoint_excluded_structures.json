@@ -1,0 +1,10 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["stronghold_map"] }
+  ],
+  "replace": false,
+  "values": [
+    { "id": "mtr:stronghold", "required": false },
+    { "id": "repurposed_structures:stronghold_nether", "required": false }
+  ]
+}
