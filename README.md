@@ -13,7 +13,7 @@ docs/reference/           # default configs and loot tables of Third-party Mods,
 docs/spec/                # umbrella spec and frozen copies of the House Mods' specs (French)
 integration/
   nomad_integration/      # sources of the resource-only jar (fabric.mod.json, data/)
-  config/                 # shipped configs: adventurerscompass.json
+  config/                 # shipped configs: mobchampions-common.toml, adventurerscompass.json
   build.py                # builds the jar
 tools/calibration/        # Loot Value calibration tool
 tests/                    # unittest suite
@@ -28,6 +28,7 @@ Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in
 | [MTR stronghold targeted, no Waypoint in other mods' strongholds](#strongholds-of-other-mods) | `stronghold_map`, MTR, RS | `stronghold_map:*` structure tags, RS item tag |
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
+| [Champions: rate, origins, effects, elytra](#champions) | Mob Champions | config |
 | [Adventurer's Compass: strongholds hidden, recipe](#adventurers-compass-strongholds-and-recipe) | Adventurer's Compass | `c:hidden_from_locator_selection`, recipe |
 | [Adventurer's Compass: costs](#adventurers-compass-costs) | Adventurer's Compass | config |
 
@@ -66,6 +67,19 @@ One file per table, in the Stronghold Map's format: `data/<ns>/loot_value/<path>
 ### Capsule forbidden tag
 
 Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_capsule/tags/item/forbidden.json`, condition `death_capsule`, entries `required: false`). With the current Third-party Mods no container item is known (the structure mods only add data; neither Mob Champions nor Adventurer's Compass adds a container), so the file does not exist yet. The Capsule's content detection already refuses full containers; the tag is there for empty ones.
+
+### Champions
+
+Champions are entirely Mob Champions configuration; no House Mod knows them. The shipped `config/mobchampions-common.toml` starts from the default Mob Champions 26.3-1.0.2.1 writes (versioned in `docs/reference/`) and only changes:
+
+| TOML table | Key | Mod default | Modpack |
+|---|---|---|---|
+| `[spawning]` | `commonMobWeight` / `uncommonWeight` / `rareWeight` / `epicWeight` / `legendaryWeight` | 200 / 50 / 30 / 9 / 2 | **4554 / 25 / 15 / 5 / 1** |
+| `[spawning]` | `spawnTypeBlacklist` | `BREEDING`, `BUCKET`, `CHUNK_GENERATION`, `DISPENSER`, `PATROL`, `SPAWNER`, `STRUCTURE`, `TRIAL_SPAWNER` | defaults **+ `REINFORCEMENT`** |
+| `[spawning.effects]` | `infestedEffectChance` | 0.35 | **0** |
+| `[lootdrops]` | `allowElytraDrops` | `true` | **`false`** |
+
+About **1 %** of eligible spawns (46 / 4600) are Champions, in every difficulty. A Champion stays a wandering mob: structure, generation, spawner and zombie-reinforcement spawns are excluded; `JOCKEY` and `CONVERSION` stay eligible. `commonMobWeight` caps at 5000, which leaves little room to lower the rate further; weights reload only on server restart.
 
 ### Adventurer's Compass: strongholds and recipe
 
