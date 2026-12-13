@@ -19,14 +19,15 @@ tests/                    # unittest suite
 
 ## What the Integration Layer ships
 
-Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)).
+Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)), Imposed Values are generated ([0003](docs/adr/0003-imposed-values-are-generated-by-the-calibration.md)).
 
 | Link | Mods | File |
 |---|---|---|
 | [MTR stronghold targeted, no Waypoint in other mods' strongholds](#strongholds-of-other-mods) | `stronghold_map`, MTR, RS | `stronghold_map:*` structure tags, RS item tag |
+| [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
 
-The Integration Layer forces no gamerule: the House Mods' defaults are the modpack's.
+The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values) are versioned, so the modpack builds without rerunning the calibration.
 
 ### Load Conditions
 
@@ -36,7 +37,7 @@ The `nomad_integration` jar holds only `fabric.mod.json` and `data/` (no class, 
 - `minecraft` and `c` are not mods: their files are conditioned on the mod that reads them;
 - tags add, they never replace (`"replace": false`), and every entry that mentions another mod is written `{ "id": "…", "required": false }`.
 
-Load Conditions name the mod's **Fabric id**. Read in the Fabric 26.3 jars from Modrinth on 2026-12-13, every Fabric id equals the mod's data namespace: `shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map`, `adventurerscompass`, `mobchampions` (26.3-1.0.2.1), `repurposed_structures` (7.8.6+26.3), `mtr`, `mmr`, `mmv`, `mns`, `mss`, `mvs`, `mes` (Moog's mods, read versions 2.1.1 to 5.2.1), `adorabuild_structures` (2.12.0).
+Load Conditions name the mod's **Fabric id**. Read in the Fabric 26.3 jars from Modrinth on 2026-12-13, every Fabric id equals the mod's data namespace: `shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map`, `adventurerscompass`, `mobchampions` (26.3-1.0.2.1), `repurposed_structures` (7.8.6+26.3), `mtr`, `mmr`, `mmv`, `mns`, `mss`, `mvs`, `mes` (Moog's mods, read versions 2.1.1 to 5.2.1), `adorabuild_structures` (2.12.0). `tools/calibration/imposed_values.py` keeps this namespace → id table.
 
 Dependencies spotted while reading the jars, to put in the modpack: the seven Moog's mods require `moogs_structures` ≥ 4.1.0; Repurposed Structures requires `midnightlib` and `fabric-api`; Mob Champions requires `fabric-api` and bundles WhiteNoise and Cardinal Components.
 
@@ -49,6 +50,14 @@ MoogsTemplesReimagined replaces the vanilla stronghold with `mtr:stronghold` (sa
 
 The RS Nether and End strongholds are never targeted: a Target Stronghold is always an Overworld portal stronghold. `minecraft:stronghold` stays in both tags (the mod's default): without effect while MTR prevents its generation, useful if MTR is removed. The RS End stronghold needs no entry: the whole End is worth 0 Waypoints in the Stronghold Map.
 
+### Imposed Values
+
+One file per table, in the Stronghold Map's format: `data/<ns>/loot_value/<path>.json` for the table `<ns>:<path>`, holding `{ "value": <0 to 1> }` plus a Load Condition on `stronghold_map` and on the mod that owns `<ns>` (`stronghold_map` alone for a `minecraft:` table). The calibration targets under **10 %** chance of 2 Waypoints or more in an emptied **Common Structure**, **25 %** in a **Rare Structure**; with the current mods it writes 53 tables. Playtest adjustments (from `/lootvalue audit` and `/lootvalue export`) go into the Scale in `loot_value.py`, `chest-inventory.md` or the settings of `rerun.py`.
+
+- `minecraft:chests/buried_treasure` (0.5) is shipped by the Stronghold Map itself; the generator drops it. The only other `minecraft:` table with the current mods is `minecraft:chests/ancient_city`.
+- Calibration settings: Reference Table `minecraft:chests/end_city_treasure`, γ 2, Pmax 0.5, as in the Stronghold Map's `loot_value_settings.json`.
+- The Stronghold Map's `loot_value` loader honours `fabric:load_conditions` (`frequin/stronghold-map#11`).
+- Target pace, left to the playtest: 8 Waypoints in about 18 Rich Structures searched (p10–p90: 11–28), i.e. about 70 structures encountered.
 
 ### Capsule forbidden tag
 
@@ -57,6 +66,7 @@ Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_c
 ## Adding a mod to the modpack
 
 - Inspect its items: any item that can hold items (`minecraft:container` or `minecraft:bundle_contents` component, or storage of its own) goes into the [Capsule forbidden tag](#capsule-forbidden-tag).
+- If it adds structures, [rerun the calibration](#rerun-the-calibration).
 - If it adds a stronghold, add it to the [stronghold tags](#strongholds-of-other-mods).
 
 ## Build the jar
@@ -66,6 +76,37 @@ python3 integration/build.py [--out PATH]
 ```
 
 No Gradle: there is no code to compile. Zips `integration/nomad_integration/` into `integration/build/nomad_integration.jar` (sorted entries, fixed date: reproducible). Ship it in `mods/`.
+
+## Rerun the calibration
+
+Rerun it whenever the list of structure mods changes, or a Loot Value setting (`loot_value_settings.json` of the Stronghold Map) changes.
+
+1. Download into `DL/<MOD>/` the archives of the structure mods' repositories (`data/` folders only), and into `DL/VAN/` the vanilla data (`misode/mcmeta`, tag `26.3-data`).
+2. Update `tools/calibration/chest-inventory.md` for any new structure (median chest count, spacing).
+3. Run, with Python 3 in isolated mode, from a folder other than `DL/` (about 4 minutes):
+
+   ```sh
+   python3 -I tools/calibration/rerun.py DL [--work FOLDER]
+   ```
+
+   It extracts the points of each chest table and the composition of each structure, computes the Imposed Values and rewrites every `loot_value` file of the jar. `--work` keeps the intermediate `data.json` and `imposed_values.json`. Settings are fixed in `rerun.py`.
+
+| File | Role |
+|---|---|
+| `nbt.py`, `index.py`, `jigsaw.py` | read `.nbt` templates, index the data, simulate jigsaw structures |
+| `loot_value.py` | points of a table according to the Scale (`SCALE`) |
+| `calibration.py` | extraction: points of each chest table and composition of each structure → `data.json` |
+| `analysis.py` | per-structure statistics, encounter baskets, `auto_impose` |
+| `rich_structures.py` | Imposed Values and pace |
+| `imposed_values.py` | Imposed Values → `loot_value` files of the jar |
+| `rerun.py` | single rerun command |
+| `contrib.py` | tables that weigh the most in the pace |
+| `chest-inventory.md` | chests per structure (simulated median), spacing and `structure_set` |
+
+Known limits:
+- **MoogsOceanStructures is out** of the modpack (All Rights Reserved licence) and the tool no longer mentions it.
+- **AdoraBuild** is not covered (no public source): its tables get the Computed Value, to audit in game.
+- Compositions are simulated without collisions, then scaled to the inventory; encounter weights ∝ 1/spacing² (biomes ignored); MTR and MMR `vanilla_loot_swap_processor`s may be active; the match between the repositories' branches and the 26.3 jars is not checked. These uncertainties are corrected at playtest with `/lootvalue audit`.
 
 ## Tests
 
