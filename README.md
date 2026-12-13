@@ -28,7 +28,7 @@ Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in
 | [MTR stronghold targeted, no Waypoint in other mods' strongholds](#strongholds-of-other-mods) | `stronghold_map`, MTR, RS | `stronghold_map:*` structure tags, RS item tag |
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
-| [Champions: rate, origins, effects, elytra](#champions) | Mob Champions | config |
+| [Champions: rate, origins, effects, elytra, loot](#champions) | Mob Champions | config, `data/mobchampions/loot_table/…` |
 | [Adventurer's Compass: strongholds hidden, recipe](#adventurers-compass-strongholds-and-recipe) | Adventurer's Compass | `c:hidden_from_locator_selection`, recipe |
 | [Adventurer's Compass: costs](#adventurers-compass-costs) | Adventurer's Compass | config |
 
@@ -80,6 +80,8 @@ Champions are entirely Mob Champions configuration; no House Mod knows them. The
 | `[lootdrops]` | `allowElytraDrops` | `true` | **`false`** |
 
 About **1 %** of eligible spawns (46 / 4600) are Champions, in every difficulty. A Champion stays a wandering mob: structure, generation, spawner and zombie-reinforcement spawns are excluded; `JOCKEY` and `CONVERSION` stay eligible. `commonMobWeight` caps at 5000, which leaves little room to lower the rate further; weights reload only on server restart.
+
+Their loot is the mod's default `<rank>_generic_loot.json` tables, copied as is, plus one pool of 1 `minecraft:enchanted_golden_apple` (the Life Crystal ingredient) with a `minecraft:random_chance` of 5 % (uncommon), 15 % (rare), 40 % (epic) and 100 % (legendary). A Champion never drops a Life Crystal directly, nor a Waypoint. The elytra is the End's reward: it sits in `legendary_wearable_loot` ("Plated Elytra"), and `allowElytraDrops = false` stops it rather than an edited table. The `<rank>_weapon_loot` and `<rank>_wearable_loot` tables are not touched.
 
 ### Adventurer's Compass: strongholds and recipe
 
