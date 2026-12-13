@@ -27,7 +27,7 @@ Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
 
-The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values) are versioned, so the modpack builds without rerunning the calibration.
+The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values, `rich_structures.json`) are versioned, so the modpack builds without rerunning the calibration.
 
 ### Load Conditions
 
@@ -89,7 +89,7 @@ Rerun it whenever the list of structure mods changes, or a Loot Value setting (`
    python3 -I tools/calibration/rerun.py DL [--work FOLDER]
    ```
 
-   It extracts the points of each chest table and the composition of each structure, computes the Imposed Values and rewrites every `loot_value` file of the jar. `--work` keeps the intermediate `data.json` and `imposed_values.json`. Settings are fixed in `rerun.py`.
+   It extracts the points of each chest table and the composition of each structure, computes the Imposed Values, rewrites every `loot_value` file of the jar and writes `tools/calibration/rich_structures.json`. `--work` keeps the intermediate `data.json` and `imposed_values.json`. Settings are fixed in `rerun.py`.
 
 | File | Role |
 |---|---|
@@ -97,7 +97,7 @@ Rerun it whenever the list of structure mods changes, or a Loot Value setting (`
 | `loot_value.py` | points of a table according to the Scale (`SCALE`) |
 | `calibration.py` | extraction: points of each chest table and composition of each structure → `data.json` |
 | `analysis.py` | per-structure statistics, encounter baskets, `auto_impose` |
-| `rich_structures.py` | Imposed Values and pace |
+| `rich_structures.py` | Imposed Values, pace and list of Rich Structures |
 | `imposed_values.py` | Imposed Values → `loot_value` files of the jar |
 | `rerun.py` | single rerun command |
 | `contrib.py` | tables that weigh the most in the pace |

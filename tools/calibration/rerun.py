@@ -5,8 +5,10 @@ Usage (Python 3, isolated mode, from a folder other than DL/):
     python3 -I tools/calibration/rerun.py DL [--work FOLDER]
 
 Extracts points and compositions (`calibration.py`), computes the Imposed Values
-(`rich_structures.py`), then regenerates the `data/<ns>/loot_value/…` files of the
-`nomad_integration` jar, all deleted then rewritten.
+(`rich_structures.py`), then regenerates the versioned outputs of the repo:
+- the `data/<ns>/loot_value/…` files of the `nomad_integration` jar, all deleted then rewritten;
+- the list of Rich Structures `rich_structures.json` ({structure: 10}, every dimension),
+  in the shape Adventurer's Compass expects for `perStructureXpLevels`.
 
 Intermediate results (`data.json`, `imposed_values.json`) go to `--work` when given.
 Fixed seed: same inputs, same files.
@@ -20,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 
 INVENTORY = os.path.join(HERE, 'chest-inventory.md')
 JAR_SOURCES = os.path.join(ROOT, 'integration', 'nomad_integration')
+RICH = os.path.join(HERE, 'rich_structures.json')
 
 # Loot Value settings: must stay those of the Stronghold Map's `loot_value_settings.json`.
 REFERENCE = 'minecraft:chests/end_city_treasure'
@@ -35,7 +38,7 @@ def _write_json(obj, path):
         f.write('\n')
 
 
-def rerun(dl, work=None, inventory=INVENTORY, jar_sources=JAR_SOURCES):
+def rerun(dl, work=None, inventory=INVENTORY, jar_sources=JAR_SOURCES, rich_path=RICH):
     """Rerun the whole calibration and rewrite the versioned outputs (paths settable for tests)."""
     data = calibration.extract(dl, inventory)
     imposed, summary = rich_structures.impose(data, REFERENCE, GAMMA, PMAX, P2_COMMON, P2_RARE)
@@ -44,7 +47,9 @@ def rerun(dl, work=None, inventory=INVENTORY, jar_sources=JAR_SOURCES):
         _write_json(data, os.path.join(work, 'data.json'))
         _write_json(imposed, os.path.join(work, 'imposed_values.json'))
     files = imposed_values.write(imposed, jar_sources)
-    return dict(summary=summary, loot_value=files)
+    rich = rich_structures.rich_structures(data, imposed, REFERENCE, GAMMA, PMAX)
+    _write_json(rich, rich_path)
+    return dict(summary=summary, loot_value=files, rich=rich)
 
 
 def main(argv=None):
@@ -60,6 +65,7 @@ def main(argv=None):
         per_namespace[namespace] = per_namespace.get(namespace, 0) + 1
     print(f"{len(result['loot_value'])} loot_value files:",
           ', '.join(f'{namespace} {count}' for namespace, count in sorted(per_namespace.items())))
+    print(f"{len(result['rich'])} Rich Structures")
 
 
 if __name__ == '__main__':
