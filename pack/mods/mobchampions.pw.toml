@@ -1,0 +1,13 @@
+name = "Mob Champions"
+filename = "mobchampions-26.3-fabric-1.0.2.1-FABRIC.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zrbKKaSr/versions/ZL43RsmE/mobchampions-26.3-fabric-1.0.2.1-FABRIC.jar"
+hash-format = "sha512"
+hash = "69ea8048a4337e96c60ff45f705030dc6c5d1e211a81f9dfb81811a53565678e217fee717e16c8f77526cb772d5c6760fd8bfc7e7ccfed1224045cf230355ad3"
+
+[update]
+[update.modrinth]
+mod-id = "zrbKKaSr"
+version = "ZL43RsmE"

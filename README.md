@@ -15,6 +15,8 @@ integration/
   nomad_integration/      # sources of the resource-only jar (fabric.mod.json, data/)
   config/                 # shipped configs: mobchampions-common.toml, adventurerscompass.json
   build.py                # builds the jar
+  pack.py                 # exports the modpack (.mrpack)
+pack/                     # packwiz pack: Third-party Mods from Modrinth
 tools/calibration/        # Loot Value calibration tool
 tests/                    # unittest suite
 ```
@@ -108,6 +110,16 @@ python3 integration/build.py [--out PATH]
 ```
 
 No Gradle: there is no code to compile. Zips `integration/nomad_integration/` into `integration/build/nomad_integration.jar` (sorted entries, fixed date: reproducible). Ship it in `mods/`, and the files of `integration/config/` in the instance's `config/` folder.
+
+## Export the modpack
+
+```sh
+python3 integration/pack.py [--repos-dir DIR] [--out PATH]
+```
+
+Writes `integration/build/Nomad-<version>.mrpack`, to import in Prism Launcher (**Add Instance → Import**) or the Modrinth App, or to install as a server with `mrpack-install`. Needs [packwiz](https://packwiz.infra.link/) (`go install github.com/packwiz/packwiz@latest`; found on the `PATH` or in `~/go/bin`).
+
+`pack/` is a packwiz pack holding only the Third-party Mods published on Modrinth, each pinned to a version (`pack/mods/*.pw.toml`): add one with `packwiz modrinth add <slug>` from `pack/`. Mods with no Modrinth release (the four House Mods and the Adventurer's Compass fork, `frequin/adventurers-compass`) are not in `pack/`: `pack.py` takes their jar from `<repos-dir>/<repo>/build/libs/` (default: the folder holding this repository; run `./gradlew build` in each first). It copies `pack/` into `integration/build/pack/`, adds these jars, the freshly built `nomad_integration.jar` and the files of `integration/config/` as overrides, then runs `packwiz refresh` and `packwiz modrinth export` there.
 
 ## Rerun the calibration
 
