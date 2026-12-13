@@ -1,4 +1,5 @@
-"""Helpers shared by the tests: jar build, Load Conditions."""
+"""Helpers shared by the tests: jar build, Load Conditions, small DL folders."""
+import json
 import subprocess
 import sys
 import tempfile
@@ -8,6 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "integration" / "build.py"
 SOURCES = ROOT / "integration" / "nomad_integration"
+CALIBRATION = ROOT / "tools" / "calibration"
+INVENTORY = CALIBRATION / "chest-inventory.md"
+
+# The calibration modules import each other by their short name.
+if str(CALIBRATION) not in sys.path:
+    sys.path.insert(0, str(CALIBRATION))
 
 
 def build_jar(output):
@@ -34,3 +41,22 @@ def required_mods(doc):
 def entries(tag):
     """{id: required} of a tag's entries."""
     return {entry["id"]: entry.get("required", True) for entry in tag["values"]}
+
+
+def diamond_table(count):
+    return json.dumps({"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [{
+        "type": "minecraft:item", "name": "minecraft:diamond",
+        "functions": [{"function": "minecraft:set_count", "count": count}]}]}]})
+
+
+def _vanilla_tables(dl):
+    return dl / "VAN" / "jar" / "data" / "minecraft" / "loot_table" / "chests"
+
+
+def small_dl(dl):
+    """Minimal vanilla data: the Reference Table and a mansion that is too rich."""
+    tables = _vanilla_tables(dl)
+    tables.mkdir(parents=True)
+    for name in ("end_city_treasure", "woodland_mansion", "buried_treasure"):
+        (tables / f"{name}.json").write_text(diamond_table(10))
+    return dl

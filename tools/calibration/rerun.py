@@ -1,0 +1,66 @@
+"""Rerun the whole calibration with one command.
+
+Usage (Python 3, isolated mode, from a folder other than DL/):
+
+    python3 -I tools/calibration/rerun.py DL [--work FOLDER]
+
+Extracts points and compositions (`calibration.py`), computes the Imposed Values
+(`rich_structures.py`), then regenerates the `data/<ns>/loot_value/…` files of the
+`nomad_integration` jar, all deleted then rewritten.
+
+Intermediate results (`data.json`, `imposed_values.json`) go to `--work` when given.
+Fixed seed: same inputs, same files.
+"""
+import argparse, json, os, sys
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+import calibration, imposed_values, rich_structures
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+
+INVENTORY = os.path.join(HERE, 'chest-inventory.md')
+JAR_SOURCES = os.path.join(ROOT, 'integration', 'nomad_integration')
+
+# Loot Value settings: must stay those of the Stronghold Map's `loot_value_settings.json`.
+REFERENCE = 'minecraft:chests/end_city_treasure'
+GAMMA = 2.0
+PMAX = 0.5
+# Limit of P(≥ 2 Waypoints) in an emptied structure: common / rare structures.
+P2_COMMON, P2_RARE = 0.10, 0.25
+
+
+def _write_json(obj, path):
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, indent=2, sort_keys=True)
+        f.write('\n')
+
+
+def rerun(dl, work=None, inventory=INVENTORY, jar_sources=JAR_SOURCES):
+    """Rerun the whole calibration and rewrite the versioned outputs (paths settable for tests)."""
+    data = calibration.extract(dl, inventory)
+    imposed, summary = rich_structures.impose(data, REFERENCE, GAMMA, PMAX, P2_COMMON, P2_RARE)
+    if work:
+        os.makedirs(work, exist_ok=True)
+        _write_json(data, os.path.join(work, 'data.json'))
+        _write_json(imposed, os.path.join(work, 'imposed_values.json'))
+    files = imposed_values.write(imposed, jar_sources)
+    return dict(summary=summary, loot_value=files)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('dl', help='folder of the structure mods archives and the vanilla data')
+    parser.add_argument('--work', help='folder where data.json and imposed_values.json are kept')
+    args = parser.parse_args(argv)
+    result = rerun(args.dl, args.work)
+    print(result['summary'])
+    per_namespace = {}
+    for path in result['loot_value']:
+        namespace = path.split('/')[1]
+        per_namespace[namespace] = per_namespace.get(namespace, 0) + 1
+    print(f"{len(result['loot_value'])} loot_value files:",
+          ', '.join(f'{namespace} {count}' for namespace, count in sorted(per_namespace.items())))
+
+
+if __name__ == '__main__':
+    main()
