@@ -19,13 +19,14 @@ tests/                    # unittest suite
 
 ## What the Integration Layer ships
 
-Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)), Imposed Values are generated ([0003](docs/adr/0003-imposed-values-are-generated-by-the-calibration.md)).
+Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)), Imposed Values are generated ([0003](docs/adr/0003-imposed-values-are-generated-by-the-calibration.md)), the compass never finds a stronghold ([0004](docs/adr/0004-compass-never-finds-a-stronghold-and-needs-the-nether.md)).
 
 | Link | Mods | File |
 |---|---|---|
 | [MTR stronghold targeted, no Waypoint in other mods' strongholds](#strongholds-of-other-mods) | `stronghold_map`, MTR, RS | `stronghold_map:*` structure tags, RS item tag |
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
+| [Adventurer's Compass: strongholds hidden, recipe](#adventurers-compass-strongholds-and-recipe) | Adventurer's Compass | `c:hidden_from_locator_selection`, recipe |
 
 The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values, `rich_structures.json`) are versioned, so the modpack builds without rerunning the calibration.
 
@@ -63,11 +64,17 @@ One file per table, in the Stronghold Map's format: `data/<ns>/loot_value/<path>
 
 Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_capsule/tags/item/forbidden.json`, condition `death_capsule`, entries `required: false`). With the current Third-party Mods no container item is known (the structure mods only add data; neither Mob Champions nor Adventurer's Compass adds a container), so the file does not exist yet. The Capsule's content detection already refuses full containers; the tag is there for empty ones.
 
+### Adventurer's Compass: strongholds and recipe
+
+`#c:hidden_from_locator_selection` (condition `adventurerscompass`, entries `required: false`) gets every stronghold and nothing else: `#stronghold_map:target_strongholds`, `minecraft:stronghold`, `mtr:stronghold`, `repurposed_structures:stronghold_nether`, `repurposed_structures:stronghold_end`.
+
+The recipe `data/adventurerscompass/recipe/adventurers_compass.json` (shaped, group `tools`) is a compass surrounded by quartz and gold nuggets in the corners, bamboo mosaic on top, chiseled sandstone on the left, chiseled deepslate on the right and chiseled nether bricks at the bottom. The mod's repair recipe is unchanged.
+
 ## Adding a mod to the modpack
 
 - Inspect its items: any item that can hold items (`minecraft:container` or `minecraft:bundle_contents` component, or storage of its own) goes into the [Capsule forbidden tag](#capsule-forbidden-tag).
 - If it adds structures, [rerun the calibration](#rerun-the-calibration).
-- If it adds a stronghold, add it to the [stronghold tags](#strongholds-of-other-mods).
+- If it adds a stronghold, add it to the [stronghold tags](#strongholds-of-other-mods) and hide it from the compass.
 
 ## Build the jar
 
