@@ -1,7 +1,7 @@
-"""Tables qui pèsent le plus : points, coffres par structure, structures où elles apparaissent."""
+"""Tables that weigh the most: points, chests per structure, structures they appear in."""
 import sys, json, collections
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from calibrage import excluded
+from calibration import excluded
 d = json.load(open(sys.argv[1])); R = d['points'][sys.argv[2]] if sys.argv[2] in d['points'] else float(sys.argv[2])
 imp = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
 occ = collections.defaultdict(list)

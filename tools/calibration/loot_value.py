@@ -1,11 +1,11 @@
-"""Barème et espérance de points d'une loot table de coffre (format 26.3 et ancien)."""
+"""Scale and expected points of a chest loot table (26.3 and older formats)."""
 import json
 
-# --- Barème (points ~ « diamant-équivalent ») -------------------------------
-BAREME = {
+# --- Scale (points ~ "diamond equivalent") ---------------------------------
+SCALE = {
     'minecraft:diamond': 1, 'minecraft:diamond_ore': 1, 'minecraft:deepslate_diamond_ore': 1,
     'minecraft:diamond_block': 9,
-    # outils/armures en diamant : nombre de diamants de la recette
+    # diamond tools/armour: number of diamonds in the recipe
     'minecraft:diamond_sword': 2, 'minecraft:diamond_spear': 1, 'minecraft:diamond_pickaxe': 3,
     'minecraft:diamond_axe': 3, 'minecraft:diamond_shovel': 1, 'minecraft:diamond_hoe': 2,
     'minecraft:diamond_helmet': 5, 'minecraft:diamond_chestplate': 8,
@@ -18,15 +18,15 @@ BAREME = {
 }
 for _p, _d in [('sword', 2), ('spear', 1), ('pickaxe', 3), ('axe', 3), ('shovel', 1), ('hoe', 2),
                ('helmet', 5), ('chestplate', 8), ('leggings', 7), ('boots', 4)]:
-    BAREME['minecraft:netherite_' + _p] = 16 + _d
-ENCHANT_PER_LEVEL = 0.15     # enchant_with_levels : points par niveau d'expérience moyen
-ENCHANT_RANDOMLY = 0.5       # enchant_randomly : un enchantement au hasard (souvent faible)
-ENCHANT_SET_PER_LEVEL = 1.0  # set_enchantments : points par niveau d'enchantement fixé
-LOCATION_CHECK_P = 0.5       # condition de biome : inconnue au calcul, comptée à 50 %
+    SCALE['minecraft:netherite_' + _p] = 16 + _d
+ENCHANT_PER_LEVEL = 0.15     # enchant_with_levels: points per mean experience level
+ENCHANT_RANDOMLY = 0.5       # enchant_randomly: one random enchantment (often weak)
+ENCHANT_SET_PER_LEVEL = 1.0  # set_enchantments: points per set enchantment level
+LOCATION_CHECK_P = 0.5       # biome condition: unknown when computing, counted as 50 %
 
 
 def num(x, default=1.0):
-    """Espérance d'un number provider."""
+    """Expectation of a number provider."""
     if x is None: return default
     if isinstance(x, (int, float)): return float(x)
     t = x.get('type', 'minecraft:uniform')
@@ -39,7 +39,7 @@ def num(x, default=1.0):
 
 
 def cond_p(c):
-    """Probabilité qu'une (liste de) condition(s) passe."""
+    """Probability that a condition (or a list of them) passes."""
     if c is None: return 1.0
     if isinstance(c, list):
         p = 1.0
@@ -86,7 +86,7 @@ def _ench_from_components(comp):
 
 class Evaluator:
     def __init__(self, tables):
-        self.tables = tables        # id -> chemin json
+        self.tables = tables        # id -> json path
         self.cache = {}
         self.unknown_tags = set()
 
@@ -159,4 +159,4 @@ class Evaluator:
                 ench += p * ENCHANT_SET_PER_LEVEL * sum(num(v, 0) for v in lv.values())
             elif f.endswith('set_components'):
                 ench += p * _ench_from_components(m.get('components', {}))
-        return count * (BAREME.get(name, 0.0) + ench)
+        return count * (SCALE.get(name, 0.0) + ench)

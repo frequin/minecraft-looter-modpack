@@ -63,7 +63,7 @@ docs/spec/               # ce document et les cinq specs
 integration/
   nomad_integration/     # sources du jar de la Couche d'intégration (fabric.mod.json, data/)
   config/                # configs livrées des mods tiers
-tools/calibrage/         # script de calibrage des Valeurs de butin
+tools/calibration/       # script de calibrage des Valeurs de butin
 ```
 
 `integration/` est créé à l'implémentation de la Couche d'intégration ; les fichiers générés par le calibrage y sont versionnés.

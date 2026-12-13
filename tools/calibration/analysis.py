@@ -1,10 +1,10 @@
-"""Analyse : valeurs, chances, statistiques par structure et rythme sur un panier.
+"""Analysis: values, chances, per-structure statistics and pace over a basket.
 
-Usage : python3 -I analyse.py data.json [imposees.json] [--grid] [--R table|points] [--pmax x] [--gamma g]
+Usage: python3 -I analysis.py data.json [--imposed imposed.json] [--grid] [--R table|points] [--pmax x] [--gamma g]
 """
 import sys, json, math, random, re, collections, argparse
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from calibrage import structure_stats, excluded
+from calibration import structure_stats, excluded
 
 UNDERGROUND = re.compile(r'(mineshaft|^mmr:)')
 
@@ -23,19 +23,19 @@ def make_value(pts, imposed, R):
 
 
 def baskets(structs):
-    """Poids de rencontre ~ 1/espacement², partagé entre les structures d'un même set."""
+    """Encounter weight ~ 1/spacing², shared between the structures of one set."""
     share = collections.Counter()
     for sid, st in structs.items():
         if st['spacing']: share[(sid.split(':')[0], st['set'])] += 1
-    out = {'surface': {}, 'tout': {}, 'notables': {}}
+    out = {'surface': {}, 'all': {}, 'notable': {}}
     for sid, st in structs.items():
         if not st['spacing'] or excluded(sid, st['dim']) or sid.startswith('feature:'): continue
-        sp = 16 if st['spacing'] == 1 else st['spacing']  # mines RS : 1/0 + fréquence ~ mines vanilla
+        sp = 16 if st['spacing'] == 1 else st['spacing']  # RS mineshafts: 1/0 + frequency ~ vanilla mineshafts
         w = 1.0 / sp ** 2 / share[(sid.split(':')[0], st['set'])]
-        out['tout'][sid] = w
+        out['all'][sid] = w
         if not UNDERGROUND.search(sid):
             out['surface'][sid] = w
-            if st['n'] >= 3: out['notables'][sid] = w
+            if st['n'] >= 3: out['notable'][sid] = w
     return out
 
 
@@ -110,7 +110,7 @@ if __name__ == '__main__':
     ap.add_argument('data'); ap.add_argument('--imposed')
     ap.add_argument('--R', default='minecraft:chests/bastion_treasure')
     ap.add_argument('--pmax', type=float); ap.add_argument('--gamma', type=float, default=2.0)
-    ap.add_argument('--grid', action='store_true'); ap.add_argument('--basket', default='notables')
+    ap.add_argument('--grid', action='store_true'); ap.add_argument('--basket', default='notable')
     ap.add_argument('--target', type=float, default=8 / 17.5)
     ap.add_argument('--table', action='store_true'); ap.add_argument('--values', action='store_true')
     a = ap.parse_args()
@@ -122,7 +122,7 @@ if __name__ == '__main__':
     if a.grid:
         for g in (1.0, 1.5, 2.0, 2.5, 3.0):
             row = []
-            for bk in ('surface', 'notables', 'tout'):
+            for bk in ('surface', 'notable', 'all'):
                 pm = solve_pmax(structs, value, g, B[bk], a.target)
                 row.append(f'{bk}: Pmax={pm:.3f}' if pm else f'{bk}: impossible')
             print(f'R={R:.2f} γ={g}:', ' | '.join(row))
@@ -138,11 +138,11 @@ if __name__ == '__main__':
         mc = run_monte_carlo(structs, chance, w, 17, trials=4000)
         p8 = sum(v for k, v in mc.items() if k >= 8) / sum(mc.values())
         q = structures_to_8(structs, chance, w, trials=2000)
-        print(f'  panier {bk:9s}: {len(w)} structures, Jalons/structure vidée = {m:.3f} '
-              f'(8 Jalons en ~{8 / m:.1f}), P(≥8 en 17) = {p8:.2f}, structures pour 8 (p10/p50/p90) = {q}, '
-              f'part de rencontres avec P(≥2) ≥ 5 % = {over:.1%}')
+        print(f'  basket {bk:9s}: {len(w)} structures, Waypoints/emptied structure = {m:.3f} '
+              f'(8 Waypoints in ~{8 / m:.1f}), P(≥8 in 17) = {p8:.2f}, structures for 8 (p10/p50/p90) = {q}, '
+              f'share of encounters with P(≥2) ≥ 5 % = {over:.1%}')
     if a.table:
-        Wn = B['tout']; Wt = sum(Wn.values())
+        Wn = B['all']; Wt = sum(Wn.values())
         rows = sorted(res.items(), key=lambda kv: -kv[1][0])
         for sid, (e, p2) in rows:
             st = structs[sid]
@@ -157,7 +157,7 @@ if __name__ == '__main__':
             print(f'{t:65s} pts={pts.get(t, 0):7.2f} v={value(t):.3f} p={chance(t) * 100:6.2f}%')
 
 
-COMMON_SPACING = 48   # « structure courante » : espacement de placement ≤ 48 chunks
+COMMON_SPACING = 48   # "common structure": placement spacing ≤ 48 chunks
 
 
 def p2_limit(st, common=0.05, rare=0.20):
@@ -166,8 +166,8 @@ def p2_limit(st, common=0.05, rare=0.20):
 
 
 def auto_impose(structs, pts, R, pmax, gamma, base=None, common=0.05, rare=0.20, step=0.85, max_iter=3000):
-    """Baisse pas à pas la valeur de la table qui pèse le plus dans la pire structure,
-    jusqu'à P(≥2) ≤ p2max partout (hors End et forts). Renvoie {table: valeur imposée}."""
+    """Lower step by step the value of the table that weighs the most in the worst structure,
+    until P(≥2) is under its limit everywhere (End and strongholds aside). Return {table: imposed value}."""
     imp = dict(base or {})
     value = make_value(pts, imp, R)
     agg = {}
