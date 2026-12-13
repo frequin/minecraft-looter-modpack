@@ -1,0 +1,13 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["adventurerscompass"] }
+  ],
+  "replace": false,
+  "values": [
+    { "id": "#stronghold_map:target_strongholds", "required": false },
+    { "id": "minecraft:stronghold", "required": false },
+    { "id": "mtr:stronghold", "required": false },
+    { "id": "repurposed_structures:stronghold_nether", "required": false },
+    { "id": "repurposed_structures:stronghold_end", "required": false }
+  ]
+}

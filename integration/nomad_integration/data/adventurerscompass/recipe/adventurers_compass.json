@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["adventurerscompass"] }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "group": "tools",
+  "pattern": [
+    "QBO",
+    "GCD",
+    "ONQ"
+  ],
+  "key": {
+    "C": "minecraft:compass",
+    "Q": "minecraft:quartz",
+    "O": "minecraft:gold_nugget",
+    "B": "minecraft:bamboo_mosaic",
+    "G": "minecraft:chiseled_sandstone",
+    "D": "minecraft:chiseled_deepslate",
+    "N": "minecraft:chiseled_nether_bricks"
+  },
+  "result": {
+    "id": "adventurerscompass:adventurerscompass",
+    "count": 1
+  }
+}
