@@ -28,7 +28,7 @@ Quatre mods écrits pour le modpack, chacun avec sa spec et son futur dépôt.
 | Capsule | `death_capsule` | [death_capsule.md](death_capsule.md) | `frequin/death-capsule` |
 | Mémoire de réapparition | `respawn_memory` | [respawn_memory.md](respawn_memory.md) | `frequin/respawn-memory` |
 | Jalon, Valeur de butin, Carte du fort, lancer des yeux bloqué, échange au marchand ambulant | `stronghold_map` | [stronghold_map.md](stronghold_map.md) | `frequin/stronghold-map` |
-| Liens entre mods : forts, valeurs imposées, Chefs, Boussole d'aventurier | Couche d'intégration (`nomad_integration`) | [nomad_integration.md](nomad_integration.md) | ce dépôt |
+| Liens entre mods : forts, valeurs imposées, Chefs, Boussole d'aventurier | Couche d'intégration (`nomad_integration`) | spec remplacée par [`docs/adr/`](../adr/) et le [README](../../README.md) | ce dépôt |
 
 Points communs aux quatre mods maison : dépendance à Fabric API seulement, requis côté client et côté serveur, réglages en gamerules namespacées et en fichiers de datapack (aucun fichier de config), défauts du mod égaux à ceux du modpack, textes `en_us` et `fr_fr`, drapeau hardcore lu par chaque mod lui-même.
 
@@ -59,14 +59,15 @@ Ce dépôt (`frequin/minecraft-looter-modpack`) est le modpack.
 
 ```
 GLOSSARY.md              # vocabulaire du modpack (fait foi)
-docs/spec/               # ce document et les cinq specs
+docs/spec/               # ce document et les copies figées des specs des quatre mods
+docs/adr/                # décisions de la Couche d'intégration
 integration/
   nomad_integration/     # sources du jar de la Couche d'intégration (fabric.mod.json, data/)
   config/                # configs livrées des mods tiers
 tools/calibration/       # script de calibrage des Valeurs de butin
 ```
 
-`integration/` est créé à l'implémentation de la Couche d'intégration ; les fichiers générés par le calibrage y sont versionnés.
+Les fichiers générés par le calibrage sont versionnés dans `integration/` et `tools/calibration/`.
 
 ## Specs et dépôts des mods
 
