@@ -56,7 +56,8 @@ class RerunTest(unittest.TestCase):
     def rerun(self, tmp, name):
         jar = tmp / name
         rerun.rerun(tmp / "DL", tmp / (name + "-work"), jar_sources=jar,
-                    rich_path=tmp / (name + "-rich.json"))
+                    rich_path=tmp / (name + "-rich.json"),
+                    compass_path=tmp / (name + "-compass.json"))
         return {p.relative_to(jar).as_posix(): p.read_bytes() for p in jar.rglob("*") if p.is_file()}
 
     def test_one_command_regenerates_the_same_jar_values(self):

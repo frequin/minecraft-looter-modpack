@@ -42,7 +42,8 @@ class PaceSummaryTest(unittest.TestCase):
 class RerunWritesTheListTest(unittest.TestCase):
     def rerun(self, tmp, name):
         output = tmp / (name + ".json")
-        rerun.rerun(tmp / "DL", jar_sources=tmp / (name + "-jar"), rich_path=output)
+        rerun.rerun(tmp / "DL", jar_sources=tmp / (name + "-jar"), rich_path=output,
+                    compass_path=tmp / (name + "-compass.json"))
         return output.read_bytes()
 
     def test_a_rich_structure_costs_10_levels(self):

@@ -9,9 +9,11 @@ The four House Mods each have their own repository: [shared-max-hearts](https://
 ```
 GLOSSARY.md
 docs/adr/                 # decisions of the Integration Layer
+docs/reference/           # default configs and loot tables of Third-party Mods, as the mods write them
 docs/spec/                # umbrella spec and frozen copies of the House Mods' specs (French)
 integration/
   nomad_integration/      # sources of the resource-only jar (fabric.mod.json, data/)
+  config/                 # shipped configs: adventurerscompass.json
   build.py                # builds the jar
 tools/calibration/        # Loot Value calibration tool
 tests/                    # unittest suite
@@ -27,8 +29,9 @@ Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
 | [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
 | [Adventurer's Compass: strongholds hidden, recipe](#adventurers-compass-strongholds-and-recipe) | Adventurer's Compass | `c:hidden_from_locator_selection`, recipe |
+| [Adventurer's Compass: costs](#adventurers-compass-costs) | Adventurer's Compass | config |
 
-The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values, `rich_structures.json`) are versioned, so the modpack builds without rerunning the calibration.
+The Integration Layer forces no gamerule and does not replace the Stronghold Map's `loot_value_settings.json`: the House Mods' defaults are the modpack's. Generated files (Imposed Values, `rich_structures.json`, `perStructureXpLevels`) are versioned, so the modpack builds without rerunning the calibration.
 
 ### Load Conditions
 
@@ -70,6 +73,12 @@ Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_c
 
 The recipe `data/adventurerscompass/recipe/adventurers_compass.json` (shaped, group `tools`) is a compass surrounded by quartz and gold nuggets in the corners, bamboo mosaic on top, chiseled sandstone on the left, chiseled deepslate on the right and chiseled nether bricks at the bottom. The mod's repair recipe is unchanged.
 
+### Adventurer's Compass: costs
+
+A search for a **Rich Structure** (at least 0.15 expected Waypoint when emptied, with the Imposed Values) costs **10** experience levels; every other structure keeps the mod's default of 5. The cost follows how many Waypoints the structure is expected to give, not the Loot Value of a single table. The calibration writes the list (`tools/calibration/rich_structures.json`, `{structure: 10}`) for every dimension, End included; strongholds (hidden) and features (no structure id) are left out. `compass_config.py` generates `integration/config/adventurerscompass.json`: the `common` block of the mod's default with `perStructureXpLevels` set to that list, nothing else changed (radius 2500, durability 3 finds, ×2 outside the Overworld, so a bastion costs 20 levels in the Nether; `allowTeleport` false; `hiddenStructures` empty).
+
+Only the `common` block is shipped: the mod fills in a missing `client` block and rewrites the whole file at every launch. A hand-written entry is only added if the calibration gives an inconsistent result for a structure. Possible improvement of the mod, not required: costs set by structure tags (e.g. `#adventurerscompass:xp_cost/10`), to move this setting into a datapack.
+
 ## Adding a mod to the modpack
 
 - Inspect its items: any item that can hold items (`minecraft:container` or `minecraft:bundle_contents` component, or storage of its own) goes into the [Capsule forbidden tag](#capsule-forbidden-tag).
@@ -82,7 +91,7 @@ The recipe `data/adventurerscompass/recipe/adventurers_compass.json` (shaped, gr
 python3 integration/build.py [--out PATH]
 ```
 
-No Gradle: there is no code to compile. Zips `integration/nomad_integration/` into `integration/build/nomad_integration.jar` (sorted entries, fixed date: reproducible). Ship it in `mods/`.
+No Gradle: there is no code to compile. Zips `integration/nomad_integration/` into `integration/build/nomad_integration.jar` (sorted entries, fixed date: reproducible). Ship it in `mods/`, and the files of `integration/config/` in the instance's `config/` folder.
 
 ## Rerun the calibration
 
@@ -96,7 +105,9 @@ Rerun it whenever the list of structure mods changes, or a Loot Value setting (`
    python3 -I tools/calibration/rerun.py DL [--work FOLDER]
    ```
 
-   It extracts the points of each chest table and the composition of each structure, computes the Imposed Values, rewrites every `loot_value` file of the jar and writes `tools/calibration/rich_structures.json`. `--work` keeps the intermediate `data.json` and `imposed_values.json`. Settings are fixed in `rerun.py`.
+   It extracts the points of each chest table and the composition of each structure, computes the Imposed Values, rewrites every `loot_value` file of the jar, writes `tools/calibration/rich_structures.json` and regenerates `integration/config/adventurerscompass.json`. `--work` keeps the intermediate `data.json` and `imposed_values.json`. Settings are fixed in `rerun.py`.
+
+When only the Adventurer's Compass default changes, replace its folder in `docs/reference/` and run `python3 tools/calibration/compass_config.py`.
 
 | File | Role |
 |---|---|
@@ -107,6 +118,7 @@ Rerun it whenever the list of structure mods changes, or a Loot Value setting (`
 | `rich_structures.py` | Imposed Values, pace and list of Rich Structures |
 | `imposed_values.py` | Imposed Values → `loot_value` files of the jar |
 | `rerun.py` | single rerun command |
+| `compass_config.py` | Rich Structures → Adventurer's Compass config |
 | `contrib.py` | tables that weigh the most in the pace |
 | `chest-inventory.md` | chests per structure (simulated median), spacing and `structure_set` |
 
