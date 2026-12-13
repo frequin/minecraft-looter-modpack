@@ -35,7 +35,7 @@ La Couche d'intégration ne force **aucune gamerule** et ne remplace pas `loot_v
 | Jalon exclu de l'import de butin moddé de Repurposed Structures (précaution) | `stronghold_map`, RS | tag d'objets RS | 3.2 |
 | Valeurs imposées des tables de butin | `stronghold_map`, mods de structures | `data/<ns>/loot_value/…` | 3.3 |
 | Conteneurs des mods tiers refusés dans la Capsule | `death_capsule`, mods tiers | tag `death_capsule:forbidden` | 3.4 |
-| Chefs : taux, origines, effets | Mob Champions | config | 4.1 |
+| Chefs : taux, origines, effets, élytre | Mob Champions | config | 4.1 |
 | Chefs : butin | Mob Champions | `data/mobchampions/loot_table/…` | 4.2 |
 | Boussole d'aventurier : forts masqués | Adventurer's Compass (+ `stronghold_map`, MTR, RS) | tag `c:hidden_from_locator_selection` | 5.1 |
 | Boussole d'aventurier : recette | Adventurer's Compass | recette | 5.2 |
@@ -111,17 +111,20 @@ Les Chefs sont entièrement de la configuration de Mob Champions. Aucun mod mais
 
 ### 4.1 Config
 
-Fichier livré : `config/mobchampions-common.toml` (nom présumé, bibliothèque WhiteNoise, type `COMMON` : **à vérifier** au premier lancement ; on part du fichier généré par le mod et on ne change que les clés ci-dessous). Les poids ne se rechargent qu'au redémarrage du serveur.
+Fichier livré : `config/mobchampions-common.toml` (dossier `config/` de l'instance). La config passe par la bibliothèque WhiteNoise (embarquée dans le jar), qui nomme ses fichiers `<id du mod>-<type>.toml` ; Mob Champions écrit aussi `config/mobchampions-client.toml` (non livré). Le fichier est créé au démarrage du serveur (création ou ouverture d'un monde), pas au menu. Le fichier par défaut généré par Mob Champions 26.3-1.0.2.1 est versionné dans `docs/reference/mobchampions-26.3-1.0.2.1/mobchampions-common.toml` : on part de lui et on ne change que les clés ci-dessous. Les poids ne se rechargent qu'au redémarrage du serveur.
 
-| Clé (section `spawning`) | Défaut du mod | Valeur du modpack |
-|---|---|---|
-| `commonMobWeight` | 200 | **4554** |
-| `uncommonWeight` | 50 | **25** |
-| `rareWeight` | 30 | **15** |
-| `epicWeight` | 9 | **5** |
-| `legendaryWeight` | 2 | **1** |
-| `spawnTypeBlacklist` | `BREEDING`, `BUCKET`, `CHUNK_GENERATION`, `DISPENSER`, `PATROL`, `SPAWNER`, `STRUCTURE`, `TRIAL_SPAWNER` | défauts **+ `REINFORCEMENT`** |
-| `infestedEffectChance` | 0,35 | **0** |
+| Table TOML | Clé | Défaut du mod | Valeur du modpack |
+|---|---|---|---|
+| `[spawning]` | `commonMobWeight` (plage 0–5000) | 200 | **4554** |
+| `[spawning]` | `uncommonWeight` (plage 0–100) | 50 | **25** |
+| `[spawning]` | `rareWeight` (0–100) | 30 | **15** |
+| `[spawning]` | `epicWeight` (0–100) | 9 | **5** |
+| `[spawning]` | `legendaryWeight` (0–100) | 2 | **1** |
+| `[spawning]` | `spawnTypeBlacklist` | `BREEDING`, `BUCKET`, `CHUNK_GENERATION`, `DISPENSER`, `PATROL`, `SPAWNER`, `STRUCTURE`, `TRIAL_SPAWNER` | défauts **+ `REINFORCEMENT`** |
+| `[spawning.effects]` | `infestedEffectChance` | 0,35 (rang minimum `infestedEffectMinimumRank` : `EPIC`) | **0** |
+| `[lootdrops]` | `allowElytraDrops` | `true` | **`false`** |
+
+Noms, tables et défauts confirmés sur le fichier généré. Écarts avec la version précédente de cette spec : `infestedEffectChance` est dans la sous-table `[spawning.effects]` ; l'élytre se coupe par `allowElytraDrops` (voir 4.2), clé ajoutée. La plage de `commonMobWeight` (5000 au plus) laisse de la marge pour 4554, mais pas pour baisser beaucoup plus le taux de Chefs avec les poids de rang actuels.
 
 - Résultat : 46 / 4600 = environ **1 %** de Chefs parmi les apparitions éligibles, identique dans toutes les difficultés.
 - Les 4 rangs (uncommon à legendary) sont des Chefs. Le Chef reste un mob errant : apparitions de structure, de génération et de spawner exclues. `JOCKEY` et `CONVERSION` restent éligibles.
@@ -129,20 +132,22 @@ Fichier livré : `config/mobchampions-common.toml` (nom présumé, bibliothèque
 
 ### 4.2 Butin
 
-Fichiers livrés : `data/mobchampions/loot_table/<rang>_generic_loot.json` pour `uncommon`, `rare`, `epic`, `legendary`, conditionnés à Mob Champions. Chacun est une **copie de la table par défaut du mod** (format 26.3) avec deux changements :
+Fichiers livrés : `data/mobchampions/loot_table/<rang>_generic_loot.json` pour `uncommon`, `rare`, `epic`, `legendary`, conditionnés à Mob Champions. Chacun est une **copie de la table par défaut du mod** (format 26.3) avec un seul changement : un pool ajouté.
 
-| Rang | Pomme dorée enchantée | Autre changement |
-|---|---|---|
-| uncommon | pool ajouté, 1 tirage, chance 5 % | — |
-| rare | 15 % | — |
-| epic | 40 % | — |
-| legendary | 100 % | entrée élytre retirée |
+| Rang | Pomme dorée enchantée |
+|---|---|
+| uncommon | pool ajouté, 1 tirage, chance 5 % |
+| rare | 15 % |
+| epic | 40 % |
+| legendary | 100 % |
+
+Tables par défaut de Mob Champions 26.3-1.0.2.1, copiées telles quelles dans `docs/reference/mobchampions-26.3-1.0.2.1/loot_table/` : un seul pool, 1 tirage, parmi des livres enchantés et des potions nommées (« medkits ») à tous les rangs, des diamants (epic) et un totem d'immortalité nommé (epic, legendary).
 
 - Le pool ajouté donne 1 `minecraft:enchanted_golden_apple` (ingrédient du Cristal de vie), condition `minecraft:random_chance`. Jamais de Cristal de vie direct, **jamais de Jalon**.
-- Le reste du butin par défaut est conservé (équipement enchanté, livres, potions, totems). L'élytre est la récompense de l'End.
-- Les tables `<rang>_weapon_loot` et `<rang>_wearable_loot` ne sont pas touchées.
+- Le reste du butin par défaut est conservé. L'équipement enchanté vient des tables `<rang>_weapon_loot` et `<rang>_wearable_loot`, qui ne sont pas touchées.
+- **Élytre** : elle n'est pas dans `legendary_generic_loot` mais dans `legendary_wearable_loot` (« Plated Elytra », poids 10). On ne la retire pas de la table : la clé de config `allowElytraDrops = false` (4.1) empêche les Chefs de la lâcher. L'élytre est la récompense de l'End.
 - Le butin bonus exige un kill par un joueur (comportement du mod).
-- Quand Mob Champions change ses tables par défaut, on recopie les nouvelles et on réapplique les deux changements.
+- Quand Mob Champions change ses tables par défaut, on recopie les nouvelles (et le dossier de référence) et on réapplique le pool ajouté.
 
 ## 5. Boussole d'aventurier (Adventurer's Compass)
 
@@ -244,16 +249,18 @@ Les étapes 4 et 5 sont scriptées à l'implémentation (dans `tools/calibrage/`
 
 ### Identifiants de mod des conditions
 
-Les conditions citent l'**id Fabric** du mod (champ `id` de son `fabric.mod.json`), qui peut différer de l'espace de noms de ses données. À relever dans chaque jar à l'implémentation :
+Les conditions citent l'**id Fabric** du mod (champ `id` de son `fabric.mod.json`), qui peut différer de l'espace de noms de ses données. Relevé dans les jars Fabric 26.3 de Modrinth (2026-12-13) :
 
-| Mod | Espace de noms des données | Id Fabric |
+| Mod (version lue) | Espace de noms des données | Id Fabric |
 |---|---|---|
 | Cœurs max partagés, Capsule, Mémoire de réapparition, Carte du fort | `shared_max_hearts`, `death_capsule`, `respawn_memory`, `stronghold_map` | identiques |
 | Adventurer's Compass | `adventurerscompass` | `adventurerscompass` |
-| Mob Champions | `mobchampions` | à vérifier |
-| Repurposed Structures | `repurposed_structures` | à vérifier |
-| MoogsTemplesReimagined, MoogsMineshaftsReimagined, MoogsMissingVillages, MoogsNetherStructures, MoogsSoaringStructures, MoogsVoyagerStructures, MoogsEndStructures | `mtr`, `mmr`, `mmv`, `mns`, `mss`, `mvs`, `mes` | à vérifier |
-| AdoraBuild | à relever | à vérifier |
+| Mob Champions (26.3-1.0.2.1) | `mobchampions` | `mobchampions` |
+| Repurposed Structures (7.8.6+26.3) | `repurposed_structures` | `repurposed_structures` |
+| MoogsTemplesReimagined (2.1.1), MoogsMineshaftsReimagined (1.2.1), MoogsMissingVillages (2.3.1), MoogsNetherStructures (3.2.1), MoogsSoaringStructures (2.3.1), MoogsVoyagerStructures (5.2.1), MoogsEndStructures (2.2.1) | `mtr`, `mmr`, `mmv`, `mns`, `mss`, `mvs`, `mes` | identiques : `mtr`, `mmr`, `mmv`, `mns`, `mss`, `mvs`, `mes` |
+| AdoraBuild: Structures (2.12.0) | `adorabuild_structures` | `adorabuild_structures` |
+
+Pour tous ces mods, l'id Fabric est égal à l'espace de noms. Dépendances obligatoires relevées au passage, à mettre dans le modpack : les sept mods Moog's exigent `moogs_structures` ≥ 4.1.0 (bibliothèque Moog's Structures) ; Repurposed Structures exige `midnightlib` et `fabric-api` ; Mob Champions exige `fabric-api` et embarque WhiteNoise et Cardinal Components. Les jars Moog's sont des jars « universal » sans contrainte de version de Minecraft.
 
 Le générateur des valeurs imposées tient cette table de correspondance espace de noms → id.
 

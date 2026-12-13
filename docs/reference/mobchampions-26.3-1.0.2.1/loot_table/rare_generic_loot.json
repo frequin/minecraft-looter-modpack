@@ -1,0 +1,80 @@
+{
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:enchant_with_levels",
+              "levels": {
+                "type": "minecraft:uniform",
+                "max": 15,
+                "min": 5
+              },
+              "options": "#minecraft:on_random_loot"
+            },
+            {
+              "type": "minecraft:set_lore",
+              "lore": [
+                {
+                  "color": "dark_green",
+                  "translate": "mobchampions.lootitem.title"
+                }
+              ],
+              "mode": "append"
+            }
+          ],
+          "name": "minecraft:book",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": [
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": {
+                  "color": "light_purple",
+                  "translate": "mobchampions.lootitem.advanced_medkit"
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_potion",
+              "id": "minecraft:strong_healing"
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:potion_contents": {
+                  "custom_effects": [
+                    {
+                      "amplifier": 3,
+                      "duration": 200,
+                      "id": "minecraft:regeneration",
+                      "show_icon": true
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "minecraft:set_lore",
+              "lore": [
+                {
+                  "color": "dark_green",
+                  "translate": "mobchampions.lootitem.title"
+                }
+              ],
+              "mode": "append"
+            }
+          ],
+          "name": "minecraft:potion",
+          "weight": 75
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}
