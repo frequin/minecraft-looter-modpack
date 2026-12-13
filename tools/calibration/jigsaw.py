@@ -1,8 +1,8 @@
-"""Composition en loot tables d'une structure jigsaw (Monte-Carlo simplifié, sans collisions).
+"""Loot table composition of a jigsaw structure (simplified Monte Carlo, no collisions).
 
-Le but n'est pas de compter les coffres (l'inventaire le fait déjà, avec collisions), mais
-d'estimer la *proportion* de chaque loot table parmi les conteneurs. Le total est ensuite
-recalé sur le nombre médian de coffres de l'inventaire.
+The goal is not to count the chests (the inventory already does, with collisions), but to
+estimate the *share* of each loot table among the containers. The total is then scaled to
+the median chest count of the inventory.
 """
 import json, random, re, collections
 import nbt as nbtlib
@@ -50,7 +50,7 @@ def element_locations(el):
     if t.endswith('list_pool_element'):
         out = []
         for i, sub in enumerate(el.get('elements', [])):
-            out += [(l, i > 0) for l, _ in element_locations(sub)]   # calques : jigsaw du 1er seulement
+            out += [(l, i > 0) for l, _ in element_locations(sub)]   # overlays: jigsaws of the 1st one only
         return out
     if t.endswith('feature_pool_element'):
         m = RS_MINECART.match(el.get('feature', ''))
@@ -119,7 +119,7 @@ class Sim:
                 loot.update(l)
                 if not overlay: jigs += j
             if via_target is not None and jigs:
-                # le jigsaw qui a servi à accrocher la pièce n'ouvre pas de branche
+                # the jigsaw the piece was attached by opens no branch
                 k = next((i for i, j in enumerate(jigs) if j[1] == via_target), rng.randrange(len(jigs)))
                 jigs.pop(k)
             for j in jigs: queue.append((j, depth + 1))

@@ -1,4 +1,4 @@
-"""Lecteur NBT minimal (gabarits .nbt gzip, big-endian)."""
+"""Minimal NBT reader (gzipped .nbt templates, big-endian)."""
 import gzip, struct
 
 def read_nbt(path):

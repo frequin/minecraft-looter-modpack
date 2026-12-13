@@ -1,50 +1,50 @@
-"""Calibrage des Valeurs de butin : barème, table de référence, Pmax, γ.
+"""Loot Value calibration: Scale, Reference Table, Pmax, γ.
 
-Usage : python3 -I calibrage.py <dossier des archives> <inventaire-coffres.md> <sortie.json>
+Usage: python3 -I calibration.py <archives folder> <chest-inventory.md> <output.json>
 
-1. Points (barème, loot_value.py) de chaque loot table de coffre.
-2. Composition en loot tables de chaque structure (jigsaw.py, recalée sur le nombre
-   médian de coffres de l'inventaire ; compositions à la main pour les structures codées en Java).
-3. Pour un jeu (R, Pmax, γ) : valeur = min(1, points / R), chance = Pmax × valeur^γ,
-   Jalons attendus et P(≥ 2) par structure vidée, puis rythme sur un panier de structures.
+1. Points (Scale, loot_value.py) of each chest loot table.
+2. Loot table composition of each structure (jigsaw.py, scaled to the median chest count of
+   the inventory; hand-written compositions for the structures coded in Java).
+3. For a setting (R, Pmax, γ): value = min(1, points / R), chance = Pmax × value^γ,
+   expected Waypoints and P(≥ 2) per emptied structure, then pace over a basket of structures.
 """
 import sys, json, re, random, collections, math
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 import index, loot_value, jigsaw
 
-MOD_NS = ('minecraft', 'mes', 'mmr', 'mmv', 'mns', 'mos', 'mss', 'mtr', 'mvs', 'repurposed_structures')
+MOD_NS = ('minecraft', 'mes', 'mmr', 'mmv', 'mns', 'mss', 'mtr', 'mvs', 'repurposed_structures')
 NOT_CHEST = re.compile(r'(archaeology|/pots?/|_pot$|vault|dispenser|suspicious|gameplay|entities/|blocks/|'
                        r'equipment|shearing|fishing|gift|barter|spawners/|traps/|_gravel$|_sand$|spawn_bonus)')
 STRONGHOLD = re.compile(r'stronghold')
 
-# --- Structures codées en Java (ou non simulées) : compositions à la main -------------------
+# --- Structures coded in Java (or not simulated): hand-written compositions ---------------
 MANUAL = {
-    # id: (dimension, espacement, {table: coffres moyens}, note)
-    'minecraft:buried_treasure': ('Overworld', None, {'minecraft:chests/buried_treasure': 1}, 'trouvé par carte'),
-    'minecraft:igloo': ('Overworld', 32, {'minecraft:chests/igloo_chest': 0.5}, 'sous-sol 1 fois sur 2'),
-    'minecraft:mansion': ('Overworld', 80, {'minecraft:chests/woodland_mansion': 6}, 'n estimé 3–10'),
+    # id: (dimension, spacing, {table: mean chests}, note)
+    'minecraft:buried_treasure': ('Overworld', None, {'minecraft:chests/buried_treasure': 1}, 'found by map'),
+    'minecraft:igloo': ('Overworld', 32, {'minecraft:chests/igloo_chest': 0.5}, 'basement 1 time in 2'),
+    'minecraft:mansion': ('Overworld', 80, {'minecraft:chests/woodland_mansion': 6}, 'n estimated 3–10'),
     'minecraft:ocean_ruin': ('Overworld', 20, {'minecraft:chests/underwater_ruin_small': 1.4,
-                                              'minecraft:chests/underwater_ruin_big': 0.6}, 'groupe de ruines, estimé'),
+                                              'minecraft:chests/underwater_ruin_big': 0.6}, 'group of ruins, estimated'),
     'minecraft:ruined_portal': ('Overworld', 40, {'minecraft:chests/ruined_portal': 1}, ''),
     'minecraft:shipwreck': ('Overworld', 24, {'minecraft:chests/shipwreck_supply': 0.8, 'minecraft:chests/shipwreck_map': 0.8,
-                                             'minecraft:chests/shipwreck_treasure': 0.8}, 'épave complète 3, demi 1–2'),
+                                             'minecraft:chests/shipwreck_treasure': 0.8}, 'full wreck 3, half 1–2'),
     'minecraft:abandoned_camp': ('Overworld', 37, {'minecraft:barrels/abandoned_camp_barrel': 1.6,
                                                   'minecraft:chests/abandoned_camp_common_chest': 0.8,
-                                                  'minecraft:chests/abandoned_camp_secret_chest': 0.14}, 'inventaire'),
-    'feature:monster_room': ('Overworld', None, {'minecraft:chests/simple_dungeon': 1.5}, 'feature, hors panier'),
+                                                  'minecraft:chests/abandoned_camp_secret_chest': 0.14}, 'inventory'),
+    'feature:monster_room': ('Overworld', None, {'minecraft:chests/simple_dungeon': 1.5}, 'feature, outside baskets'),
 }
 for b in ['birch', 'dappled', 'desert', 'jungle', 'mangrove', 'oak', 'savanna', 'snowy', 'taiga']:
     MANUAL[f'repurposed_structures:mansion_{b}'] = ('Overworld', 225 if b not in ('dappled', 'mangrove') else 100,
         {f'repurposed_structures:chests/mansions/{b}': 5, f'repurposed_structures:chests/mansions/{b}_storage': 2},
-        'non simulé, supposé comme le manoir vanilla')
+        'not simulated, assumed like the vanilla mansion')
 for b, dim in [('desert', 'Overworld'), ('icy', 'Overworld'), ('jungle', 'Overworld'), ('nether', 'Nether')]:
     MANUAL[f'repurposed_structures:monument_{b}'] = (dim, 91 if dim == 'Overworld' else 320,
-        {f'repurposed_structures:chests/monuments/{b}': 2}, 'non simulé, 2 coffres supposés')
+        {f'repurposed_structures:chests/monuments/{b}': 2}, 'not simulated, 2 chests assumed')
 for b in ['badlands', 'dark_forest', 'deep', 'desert', 'icy', 'jungle', 'mushroom', 'nether', 'ocean', 'snow', 'swamp']:
     MANUAL[f'feature:rs_dungeon_{b}'] = ('Nether' if b == 'nether' else 'Overworld', None,
-        {f'repurposed_structures:chests/dungeons/{b}': 1.5}, 'feature, hors panier')
+        {f'repurposed_structures:chests/dungeons/{b}': 1.5}, 'feature, outside baskets')
 
-VANILLA_SIM = {  # id jigsaw vanilla -> (n inventaire, espacement)
+VANILLA_SIM = {  # vanilla jigsaw id -> (inventory n, spacing)
     'minecraft:ancient_city': (23, 24), 'minecraft:bastion_remnant': (7, 27), 'minecraft:pillager_outpost': (1, 32),
     'minecraft:trial_chambers': (13, 34), 'minecraft:village_plains': (2, 34), 'minecraft:village_desert': (3, 34),
     'minecraft:village_savanna': (5, 34), 'minecraft:village_snowy': (4, 34), 'minecraft:village_taiga': (5, 34),
@@ -58,12 +58,12 @@ REPLACED = {'minecraft:desert_pyramid', 'minecraft:jungle_pyramid', 'minecraft:f
 
 def parse_n(cell):
     cell = cell.strip()
-    m = re.match(r'([\d]+(?:,\d+)?)', cell)
+    m = re.match(r'(\d+(?:[.,]\d+)?)', cell)
     return float(m.group(1).replace(',', '.')) if m else None
 
 
 def parse_inventory(path):
-    """id -> (dim, set name, espacement, n médian) pour les tableaux par mod."""
+    """id -> (dim, set name, spacing, median n) for the per-mod tables."""
     out = {}
     for line in open(path, encoding='utf-8'):
         if not line.startswith('| `') or ':' not in line.split('|')[1]: continue
@@ -90,7 +90,7 @@ def loot_points(idx):
 
 
 def compositions(idx, inv, nsims=30, seed=42):
-    """id -> dict(dim, spacing, set, n, sims=[Counter table->coffres recalés], note)."""
+    """id -> dict(dim, spacing, set, n, sims=[Counter table->scaled chests], note)."""
     rng = random.Random(seed)
     sim = jigsaw.Sim(idx)
     out = {}
@@ -111,7 +111,7 @@ def compositions(idx, inv, nsims=30, seed=42):
         k = target / mean_tot
         sims = [collections.Counter({t: c * k for t, c in r.items()}) for r in runs]
         out[sid] = dict(dim=dim, spacing=sp, set=setname, n=target, sims=sims,
-                        note='' if n is not None else 'n non mesuré (simulation brute)')
+                        note='' if n is not None else 'n not measured (raw simulation)')
     return out
 
 
@@ -120,7 +120,7 @@ def excluded(sid, dim):
 
 
 def structure_stats(st, chance):
-    """Espérance de Jalons et P(>=2) quand on vide la structure (moyenne sur les tirages)."""
+    """Expected Waypoints and P(>=2) when the structure is emptied (mean over the draws)."""
     E = P2 = 0.0
     for c in st['sims']:
         lam, logp0, s = 0.0, 0.0, 0.0
@@ -136,20 +136,26 @@ def structure_stats(st, chance):
     return E / m, P2 / m
 
 
-if __name__ == '__main__':
-    dl, invp, outp = sys.argv[1:4]
+def extract(dl, inventory_path):
+    """Points of each chest table and composition of each structure (content of data.json)."""
     idx = index.build(dl)
     pts = loot_points(idx)
-    inv = parse_inventory(invp)
+    inv = parse_inventory(inventory_path)
     comps = compositions(idx, inv)
-    # tables présentes dans au moins une structure
+    # tables found in at least one structure
     used = collections.Counter()
     for sid, st in comps.items():
         for c in st['sims']:
             for t, k in c.items(): used[t] += k / len(st['sims'])
-    json.dump(dict(points=pts,
-                   structures={k: dict(dim=v['dim'], spacing=v['spacing'], set=v['set'], n=v['n'], note=v['note'],
-                                       sims=[dict(c) for c in v['sims']]) for k, v in comps.items()},
-                   missing_tables=sorted(t for t in used if t not in pts)),
-              open(outp, 'w'), indent=1)
-    print(len(pts), 'tables', len(comps), 'structures; tables sans points :', [t for t in used if t not in pts][:30])
+    return dict(points=pts,
+                structures={k: dict(dim=v['dim'], spacing=v['spacing'], set=v['set'], n=v['n'], note=v['note'],
+                                    sims=[dict(c) for c in v['sims']]) for k, v in comps.items()},
+                missing_tables=sorted(t for t in used if t not in pts))
+
+
+if __name__ == '__main__':
+    dl, inventory_path, output_path = sys.argv[1:4]
+    data = extract(dl, inventory_path)
+    json.dump(data, open(output_path, 'w'), indent=1)
+    print(len(data['points']), 'tables', len(data['structures']), 'structures; tables without points:',
+          data['missing_tables'][:30])
