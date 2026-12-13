@@ -1,6 +1,6 @@
-# Modpack nomade
+# Nomad modpack
 
-Le vocabulaire du domaine est dans `GLOSSARY.md`, la spec d'ensemble dans `docs/spec/README.md` et celle de la couche d'intégration dans `docs/spec/nomad_integration.md`. Les décisions de conception vont dans `docs/adr/`.
+Domain vocabulary is in `GLOSSARY.md`; decisions worth remembering, including those of the Integration Layer, are in `docs/adr/`. Behaviour is defined by the files, the code and its tests. `docs/spec/` keeps the original umbrella spec and frozen copies of the House Mods' specs, in French.
 
 ## Agent skills
 
