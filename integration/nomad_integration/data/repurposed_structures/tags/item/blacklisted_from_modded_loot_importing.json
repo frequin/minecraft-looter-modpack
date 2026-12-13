@@ -1,0 +1,9 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["stronghold_map", "repurposed_structures"] }
+  ],
+  "replace": false,
+  "values": [
+    { "id": "stronghold_map:map_waypoint", "required": false }
+  ]
+}
