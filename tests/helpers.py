@@ -60,3 +60,11 @@ def small_dl(dl):
     for name in ("end_city_treasure", "woodland_mansion", "buried_treasure"):
         (tables / f"{name}.json").write_text(diamond_table(10))
     return dl
+
+
+def dl_with_stronghold_and_dungeon(dl):
+    """Small DL: rich mansion, plus a stronghold and a dungeon (feature) with chests full of diamonds."""
+    small_dl(dl)
+    for name in ("stronghold_library", "simple_dungeon"):
+        (_vanilla_tables(dl) / f"{name}.json").write_text(diamond_table(10))
+    return dl

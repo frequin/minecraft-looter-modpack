@@ -3,17 +3,28 @@ Usage: rich_structures.py data.json reference_table gamma pmax common rare [impo
 import sys, json
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 import analysis
+from calibration import STRONGHOLD, structure_stats
 
 # Starting Imposed Values, shipped by the Stronghold Map itself.
 BASE = {"minecraft:chests/buried_treasure": 0.5}
 # Rich Structure: expected Waypoints per emptied structure at least equal to this threshold.
 THRESHOLD = 0.15
+# Cost of a Rich Structure search in Adventurer's Compass (`perStructureXpLevels`).
+LEVELS = 10
 
 
 def _chance(points, imposed, reference, gamma, pmax):
     """Waypoint chance per chest of each table: Pmax × value^γ, value measured against `reference`."""
     value = analysis.make_value(points, imposed, points[reference])
     return lambda table: pmax * value(table) ** gamma
+
+
+def rich_structures(data, imposed, reference, gamma, pmax):
+    """{structure: LEVELS} for each Rich Structure, every dimension (strongholds and features excluded)."""
+    chance = _chance(data['points'], imposed, reference, gamma, pmax)
+    return {sid: LEVELS for sid, st in sorted(data['structures'].items())
+            if not STRONGHOLD.search(sid) and not sid.startswith('feature:')
+            and structure_stats(st, chance)[0] >= THRESHOLD}
 
 
 def impose(data, reference, gamma, pmax, common, rare):
