@@ -29,7 +29,7 @@ Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in
 |---|---|---|
 | [MTR stronghold targeted, no Waypoint in other mods' strongholds](#strongholds-of-other-mods) | `stronghold_map`, MTR, RS | `stronghold_map:*` structure tags, RS item tag |
 | [Imposed Values of the loot tables](#imposed-values) | `stronghold_map`, structure mods | `data/<ns>/loot_value/…` |
-| [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` (none yet) |
+| [Third-party containers refused in the Capsule](#capsule-forbidden-tag) | `death_capsule`, Third-party Mods | `death_capsule:forbidden` |
 | [Champions: rate, origins, effects, elytra, loot](#champions) | Mob Champions | config, `data/mobchampions/loot_table/…` |
 | [Adventurer's Compass: strongholds hidden, recipe](#adventurers-compass-strongholds-and-recipe) | Adventurer's Compass | `c:hidden_from_locator_selection`, recipe |
 | [Adventurer's Compass: costs](#adventurers-compass-costs) | Adventurer's Compass | config |
@@ -68,7 +68,7 @@ One file per table, in the Stronghold Map's format: `data/<ns>/loot_value/<path>
 
 ### Capsule forbidden tag
 
-Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_capsule/tags/item/forbidden.json`, condition `death_capsule`, entries `required: false`). With the current Third-party Mods no container item is known (the structure mods only add data; neither Mob Champions nor Adventurer's Compass adds a container), so the file does not exist yet. The Capsule's content detection already refuses full containers; the tag is there for empty ones.
+Third-party Mods' containers belong in `#death_capsule:forbidden` (`data/death_capsule/tags/item/forbidden.json`, condition `death_capsule`, entries `required: false`). It holds every Nemo's Backpacks backpack (`#nemos_backpacks:backpacks/all`); no other Third-party Mod adds a container item. The Capsule's content detection already refuses full containers; the tag is there for empty ones.
 
 ### Champions
 
@@ -99,6 +99,7 @@ Only the `common` block is shipped: the mod fills in a missing `client` block an
 
 ## Adding a mod to the modpack
 
+- Check its licence: the `.mrpack` only links to Modrinth's files, so All Rights Reserved is fine, unless the licence or the project page forbids use in a pack (MoogsOceanStructures is out for this reason).
 - Inspect its items: any item that can hold items (`minecraft:container` or `minecraft:bundle_contents` component, or storage of its own) goes into the [Capsule forbidden tag](#capsule-forbidden-tag).
 - If it adds structures, [rerun the calibration](#rerun-the-calibration).
 - If it adds a stronghold, add it to the [stronghold tags](#strongholds-of-other-mods) and hide it from the compass.
@@ -152,6 +153,7 @@ When only the Adventurer's Compass default changes, replace its folder in `docs/
 
 Known limits:
 - **MoogsOceanStructures is out** of the modpack (All Rights Reserved licence) and the tool no longer mentions it.
+- **Nemo's Upgrade Templates** adds its smithing templates by code (`LootTableEvents.MODIFY`) to vanilla tables only (mineshaft, dungeon, shipwreck, ocean ruins, buried treasure, ancient city, pyramids, outpost, village smiths, mansion, trial chambers). The Scale gives them no points, so neither the Computed nor the Imposed Values change; rerun only if they enter the Scale.
 - **AdoraBuild** is not covered (no public source): its tables get the Computed Value, to audit in game.
 - Compositions are simulated without collisions, then scaled to the inventory; encounter weights ∝ 1/spacing² (biomes ignored); MTR and MMR `vanilla_loot_swap_processor`s may be active; the match between the repositories' branches and the 26.3 jars is not checked. These uncertainties are corrected at playtest with `/lootvalue audit`.
 

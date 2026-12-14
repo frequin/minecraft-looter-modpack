@@ -26,6 +26,11 @@ hash = "6fb0bcf6c7f51b496102fbbdb9205f5f59ab5dc3bee29e213323f28f752b65b0"
 metafile = true
 
 [[files]]
+file = "mods/mmv-moogs-missing-villages.pw.toml"
+hash = "85ed2314f5500b8ad05d60dfccb0e06b91be1429d0ebc8356e4961f4958dcd18"
+metafile = true
+
+[[files]]
 file = "mods/mns-moogs-nether-structures.pw.toml"
 hash = "b4d19ab49eb859813e0785cd9ce4bc1536c90ca20931645789c8397db93a98fd"
 metafile = true
@@ -46,6 +51,11 @@ hash = "5a25dcfd9397f40ce4daab3d15e328f20d915f58c18b7c5a5303257672315306"
 metafile = true
 
 [[files]]
+file = "mods/mp-moogs-paths.pw.toml"
+hash = "3a10463700021710ecdc032cab231c317356b46e061fc478ec94acccbd38fc2e"
+metafile = true
+
+[[files]]
 file = "mods/mss-moogs-soaring-structures.pw.toml"
 hash = "7cd37f7f47b141c9a5889660cb231e6b0705399b570ef9053a623af08f047b1a"
 metafile = true
@@ -53,6 +63,16 @@ metafile = true
 [[files]]
 file = "mods/mtr-moogs-temples-reimagined.pw.toml"
 hash = "4a495c7a86aa60a30e577c3b75ed4873b4a9c33d91e4a969e381e9f1933e183a"
+metafile = true
+
+[[files]]
+file = "mods/nemos-backpacks.pw.toml"
+hash = "998ca54434a23f9609d059fb74f34efe56dfa1b8ed34a8a11823e8d5aa2a4121"
+metafile = true
+
+[[files]]
+file = "mods/nemos-upgrade-templates.pw.toml"
+hash = "8891044cbe570cd3a15e37640ea2db658164a50490374c861edac853fcadcbcc"
 metafile = true
 
 [[files]]

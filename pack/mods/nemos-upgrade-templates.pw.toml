@@ -1,0 +1,13 @@
+name = "Nemo's Upgrade Templates"
+filename = "nemos-upgrade-templates-26.3-1.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EldTQC1J/versions/H3DpNTah/nemos-upgrade-templates-26.3-1.2.jar"
+hash-format = "sha512"
+hash = "06df55ca4e646d614fd05ef975718c72cb422f59de21a4a37419f9dac59a8cccb2d4c2bbee745a1d3a94fa2edb64c0bc1b547830e63c51499d40ab5463efe4c1"
+
+[update]
+[update.modrinth]
+mod-id = "EldTQC1J"
+version = "H3DpNTah"

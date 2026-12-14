@@ -1,0 +1,9 @@
+{
+  "fabric:load_conditions": [
+    { "condition": "fabric:all_mods_loaded", "values": ["death_capsule"] }
+  ],
+  "replace": false,
+  "values": [
+    { "id": "#nemos_backpacks:backpacks/all", "required": false }
+  ]
+}
