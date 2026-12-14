@@ -1,0 +1,15 @@
+name = "shared-max-hearts"
+filename = "shared_max_hearts-26.3-1.0.0-fabric.jar"
+side = "both"
+
+[download]
+url = "https://github.com/frequin/shared-max-hearts/releases/download/v26.3-1.0.0/shared_max_hearts-26.3-1.0.0-fabric.jar"
+hash-format = "sha256"
+hash = "5452f7243c2756d45ab1214086407ff9f93f1593094cc20ba6facb22cc75c747"
+
+[update]
+[update.github]
+branch = "fabric-26.3"
+regex = "^.+(?<!-api|-dev|-dev-preshadow|-sources)\\.jar$"
+slug = "frequin/shared-max-hearts"
+tag = "v26.3-1.0.0"

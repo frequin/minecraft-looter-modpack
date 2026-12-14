@@ -1,12 +1,12 @@
 """Export the modpack and Nomad Full as Modrinth `.mrpack` files with packwiz.
 
-    python3 integration/pack.py [--repos-dir DIR] [--packwiz PATH] [--out-dir DIR]
+    python3 integration/pack.py [--packwiz PATH] [--out-dir DIR]
 
-`pack/` holds the packwiz pack: the Third-party Mods found on Modrinth, as
-`mods/*.pw.toml`. The other files are added to a copy of it, as overrides:
+`pack/` holds the packwiz pack, as `mods/*.pw.toml`: the Third-party Mods found
+on Modrinth, and the House Mods and the Adventurer's Compass fork, pinned to a
+release of their GitHub repository. The other files are added to a copy of it,
+as overrides:
 - `nomad_integration.jar`, built by `build.py`;
-- the jars of the mods without a Modrinth release (the House Mods and the
-  Adventurer's Compass fork), taken from `<repos-dir>/<repo>/build/libs/`;
 - the shipped configs of `integration/config/`.
 The copy lives in `integration/build/pack/`; `pack/` is never changed.
 
@@ -30,32 +30,16 @@ CONFIG = HERE / "config"
 BUILD_DIR = HERE / "build"
 STAGING = BUILD_DIR / "pack"
 FULL_STAGING = BUILD_DIR / "pack-full"
-DEFAULT_REPOS_DIR = ROOT.parent
-
-# Repository of each mod with no Modrinth release (built with `./gradlew build`).
-LOCAL_MODS = ("shared-max-hearts", "death-capsule", "respawn-memory",
-              "stronghold-map", "adventurers-compass")
 
 
-def local_jar(repo_dir):
-    """The single mod jar of `<repo>/build/libs/` (sources jar excluded)."""
-    libs = repo_dir / "build" / "libs"
-    jars = sorted(p for p in libs.glob("*.jar") if not p.name.endswith("-sources.jar"))
-    if len(jars) != 1:
-        raise SystemExit(f"{libs}: expected one mod jar, found {[p.name for p in jars]}"
-                         " (run ./gradlew build in the repository)")
-    return jars[0]
-
-
-def stage(pack, config, integration_jar, local_jars, staging):
-    """Copy `pack` into `staging` and add the jars and configs as overrides."""
+def stage(pack, config, integration_jar, staging):
+    """Copy `pack` into `staging` and add the integration jar and configs as overrides."""
     if staging.exists():
         shutil.rmtree(staging)
     shutil.copytree(pack, staging)
     mods = staging / "mods"
     mods.mkdir(exist_ok=True)
-    for jar in [integration_jar, *local_jars]:
-        shutil.copy2(jar, mods / jar.name)
+    shutil.copy2(integration_jar, mods / integration_jar.name)
     shutil.copytree(config, staging / "config", dirs_exist_ok=True)
     return staging
 
@@ -118,16 +102,13 @@ def export(packwiz, staging, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--repos-dir", type=Path, default=DEFAULT_REPOS_DIR,
-                        help="folder holding the repositories of LOCAL_MODS")
     parser.add_argument("--packwiz", type=Path, default=default_packwiz())
     parser.add_argument("--out-dir", type=Path, default=BUILD_DIR)
     args = parser.parse_args()
 
     check_same_versions(PACK, FULL)
     integration_jar = build.build(build.SOURCES, build.DEFAULT_OUT)
-    local_jars = [local_jar(args.repos_dir / repo) for repo in LOCAL_MODS]
-    staging = stage(PACK, CONFIG, integration_jar, local_jars, STAGING)
+    staging = stage(PACK, CONFIG, integration_jar, STAGING)
     full_staging = overlay(staging, FULL, FULL_STAGING)
     out_dir = args.out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
