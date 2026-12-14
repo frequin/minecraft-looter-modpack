@@ -28,6 +28,28 @@ class PackTest(unittest.TestCase):
             self.assertRegex(section, r'\nversion = "\w+"', path.name)
 
 
+class FullTest(unittest.TestCase):
+    def test_nomad_full_shares_the_versions_of_the_modpack(self):
+        pack.check_same_versions(pack.PACK, pack.FULL)
+
+    def test_nomad_full_holds_no_jar(self):
+        self.assertEqual(list(pack.FULL.rglob("*.jar")), [])
+
+    def test_nomad_full_only_adds_mods_to_the_modpack(self):
+        base = {p.name for p in (pack.PACK / "mods").glob("*.pw.toml")}
+        full = {p.name for p in pack.FULL.rglob("*.pw.toml")}
+        self.assertTrue(full)
+        self.assertEqual(base & full, set())
+
+    def test_every_nomad_full_addition_is_pinned_to_a_version(self):
+        for path in sorted(pack.FULL.rglob("*.pw.toml")):
+            section = path.read_text().split("[update.modrinth]", 1)[1]
+            self.assertRegex(section, r'\nversion = "\w+"', path.name)
+
+    def test_the_mrpack_is_named_after_the_pack(self):
+        self.assertEqual(pack.mrpack_name(pack.FULL), f"Nomad-Full-{pack.pack_version(pack.FULL)}.mrpack")
+
+
 class StageTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -62,6 +84,26 @@ class StageTest(unittest.TestCase):
         for config in pack.CONFIG.iterdir():
             self.assertTrue((staging / "config" / config.name).is_file(), config.name)
         self.assertEqual(sorted(p.relative_to(pack.PACK) for p in pack.PACK.rglob("*")), before)
+
+    def test_overlay_adds_nomad_full_to_the_whole_staged_modpack(self):
+        staging = pack.stage(pack.PACK, pack.CONFIG, self.jar("nomad_integration.jar"),
+                             [self.jar("libs/house.jar")], self.dir / "staging")
+        full = pack.overlay(staging, pack.FULL, self.dir / "full")
+        self.assertTrue((full / "mods" / "house.jar").is_file())
+        self.assertTrue((full / "mods" / "mobchampions.pw.toml").is_file())
+        for path in pack.FULL.rglob("*.pw.toml"):
+            self.assertTrue((full / path.relative_to(pack.FULL)).is_file(), path.name)
+        self.assertEqual(pack.pack_field(full, "name"), "Nomad Full")
+        self.assertEqual((full / "index.toml").read_text(), (staging / "index.toml").read_text())
+        self.assertFalse((staging / "mods" / "sodium.pw.toml").exists())
+
+    def test_check_same_versions_refuses_a_plus_pack_left_behind(self):
+        full = self.dir / "full"
+        full.mkdir()
+        (full / "pack.toml").write_text(
+            (pack.FULL / "pack.toml").read_text().replace('version = "', 'version = "9', 1))
+        with self.assertRaises(SystemExit):
+            pack.check_same_versions(pack.PACK, full)
 
 
 if __name__ == "__main__":

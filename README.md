@@ -15,15 +15,16 @@ integration/
   nomad_integration/      # sources of the resource-only jar (fabric.mod.json, data/)
   config/                 # shipped configs: mobchampions-common.toml, adventurerscompass.json
   build.py                # builds the jar
-  pack.py                 # exports the modpack (.mrpack)
+  pack.py                 # exports Nomad and Nomad Full (.mrpack)
 pack/                     # packwiz pack: Third-party Mods from Modrinth
+pack-full/                # packwiz pack: what Nomad Full adds to Nomad
 tools/calibration/        # Loot Value calibration tool
 tests/                    # unittest suite
 ```
 
 ## What the Integration Layer ships
 
-Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)), Imposed Values are generated ([0003](docs/adr/0003-imposed-values-are-generated-by-the-calibration.md)), the compass never finds a stronghold ([0004](docs/adr/0004-compass-never-finds-a-stronghold-and-needs-the-nether.md)).
+Decisions: the layer lives here ([0001](docs/adr/0001-integration-layer-lives-in-the-modpack-repo.md)), Links are data files with Load Conditions ([0002](docs/adr/0002-links-are-data-files-with-load-conditions.md)), Imposed Values are generated ([0003](docs/adr/0003-imposed-values-are-generated-by-the-calibration.md)), the compass never finds a stronghold ([0004](docs/adr/0004-compass-never-finds-a-stronghold-and-needs-the-nether.md)), Nomad Full is an overlay of the modpack ([0005](docs/adr/0005-nomad-full-is-an-overlay-of-the-modpack.md)).
 
 | Link | Mods | File |
 |---|---|---|
@@ -115,12 +116,14 @@ No Gradle: there is no code to compile. Zips `integration/nomad_integration/` in
 ## Export the modpack
 
 ```sh
-python3 integration/pack.py [--repos-dir DIR] [--out PATH]
+python3 integration/pack.py [--repos-dir DIR] [--out-dir DIR]
 ```
 
-Writes `integration/build/Nomad-<version>.mrpack`, to import in Prism Launcher (**Add Instance → Import**) or the Modrinth App, or to install as a server with `mrpack-install`. Needs [packwiz](https://packwiz.infra.link/) (`go install github.com/packwiz/packwiz@latest`; found on the `PATH` or in `~/go/bin`).
+Writes `integration/build/Nomad-<version>.mrpack` and `integration/build/Nomad-Full-<version>.mrpack`, to import in Prism Launcher (**Add Instance → Import**) or the Modrinth App, or to install as a server with `mrpack-install`. Needs [packwiz](https://packwiz.infra.link/) (`go install github.com/packwiz/packwiz@latest`; found on the `PATH` or in `~/go/bin`).
 
 `pack/` is a packwiz pack holding only the Third-party Mods published on Modrinth, each pinned to a version (`pack/mods/*.pw.toml`): add one with `packwiz modrinth add <slug>` from `pack/`. Mods with no Modrinth release (the four House Mods and the Adventurer's Compass fork, `frequin/adventurers-compass`) are not in `pack/`: `pack.py` takes their jar from `<repos-dir>/<repo>/build/libs/` (default: the folder holding this repository; run `./gradlew build` in each first). It copies `pack/` into `integration/build/pack/`, adds these jars, the freshly built `nomad_integration.jar` and the files of `integration/config/` as overrides, then runs `packwiz refresh` and `packwiz modrinth export` there.
+
+**Nomad Full** adds to Nomad comfort mods (performance, shaders, QoL) and gameplay mods that interact with none of Nomad's mods; a mod that does goes into `pack/` ([0005](docs/adr/0005-nomad-full-is-an-overlay-of-the-modpack.md)). Its gameplay mods are server-side too: a Nomad Full world needs a Nomad Full server. `pack-full/` holds only these additions: add one with `packwiz modrinth add <slug>` from `pack-full/` (shaderpacks land in `pack-full/shaderpacks/`, resource packs in `pack-full/resourcepacks/`; remove any dependency packwiz adds that `pack/` already has), and keep `version`, `minecraft` and `fabric` of `pack-full/pack.toml` equal to those of `pack/pack.toml`. `pack.py` copies the staged Nomad into `integration/build/pack-full/` and copies the files of `pack-full/` over it, `pack.toml` included, before exporting.
 
 ## Rerun the calibration
 
