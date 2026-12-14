@@ -6,6 +6,16 @@ hash = "89259d7f94cd37c3e1a00311534ec3b6bd4029fbf7ddbc5fd219a7217cda2762"
 metafile = true
 
 [[files]]
+file = "mods/adventurers-compass.pw.toml"
+hash = "b055f97ce7215f3ba69f8560bc41a2bf0a3069e4d54adb9e4710a343799980eb"
+metafile = true
+
+[[files]]
+file = "mods/death-capsule.pw.toml"
+hash = "6bedff054637488969b64f94b8891b8ea56f7f01c25e67347abaa11f82fc215e"
+metafile = true
+
+[[files]]
 file = "mods/fabric-api.pw.toml"
 hash = "885cef171cd554df294b04f3076575912e2e13724e0cc25f2b914240e1198a33"
 metafile = true
@@ -78,4 +88,19 @@ metafile = true
 [[files]]
 file = "mods/repurposed-structures-fabric.pw.toml"
 hash = "6bad4e378734884065b3a4a757c9b054e456952c76b7e85e10b4f2d725ebe2bc"
+metafile = true
+
+[[files]]
+file = "mods/respawn-memory.pw.toml"
+hash = "f6d70b099be825f84430bf023d1d1d26995d507277efd42345c7e29993d2f523"
+metafile = true
+
+[[files]]
+file = "mods/shared-max-hearts.pw.toml"
+hash = "8119964a31aedac409e256c6148e00411698c8eb28831d73a40a2ec2529fb4f5"
+metafile = true
+
+[[files]]
+file = "mods/stronghold-map.pw.toml"
+hash = "7574b656632bb186582cb587dd64668f827ac63bdb110b0107ebd694dd0105d5"
 metafile = true

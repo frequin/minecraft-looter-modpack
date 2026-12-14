@@ -1,0 +1,15 @@
+name = "adventurers-compass"
+filename = "adventurerscompass-26.3-1.0.0-fabric.jar"
+side = "both"
+
+[download]
+url = "https://github.com/frequin/adventurers-compass/releases/download/v26.3-1.0.0/adventurerscompass-26.3-1.0.0-fabric.jar"
+hash-format = "sha256"
+hash = "e48946543dd85b0879a0eeb0b05790c624410f6bbee5cc723972339261b3c380"
+
+[update]
+[update.github]
+branch = "fabric-26.3"
+regex = "^.+(?<!-api|-dev|-dev-preshadow|-sources)\\.jar$"
+slug = "frequin/adventurers-compass"
+tag = "v26.3-1.0.0"
