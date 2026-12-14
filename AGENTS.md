@@ -2,6 +2,8 @@
 
 Domain vocabulary is in `GLOSSARY.md`; decisions worth remembering, including those of the Integration Layer, are in `docs/adr/`. Behaviour is defined by the files, the code and its tests. `docs/spec/` keeps the original umbrella spec and frozen copies of the House Mods' specs, in French.
 
+Player documentation: the top of `README.md` (and `README.fr.md`) says what Nomad is and how to install it; the player guide (`docs/guide/en/`, `docs/guide/fr/`) says how to play it. The Development part of `README.md` stays where it is. Every change to the guide goes into both languages in the same commit.
+
 ## Agent skills
 
 ### Issue tracker
