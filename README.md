@@ -125,6 +125,10 @@ Writes `integration/build/Nomad-<version>.mrpack` and `integration/build/Nomad-F
 
 **Nomad Full** adds to Nomad comfort mods (performance, shaders, QoL) and gameplay mods that interact with none of Nomad's mods; a mod that does goes into `pack/` ([0005](docs/adr/0005-nomad-full-is-an-overlay-of-the-modpack.md)). Its gameplay mods are server-side too: a Nomad Full world needs a Nomad Full server. `pack-full/` holds only these additions: add one with `packwiz modrinth add <slug>` from `pack-full/` (shaderpacks land in `pack-full/shaderpacks/`, resource packs in `pack-full/resourcepacks/`; remove any dependency packwiz adds that `pack/` already has), and keep `version`, `minecraft` and `fabric` of `pack-full/pack.toml` equal to those of `pack/pack.toml`. `pack.py` copies the staged Nomad into `integration/build/pack-full/` and copies the files of `pack-full/` over it, `pack.toml` included, before exporting.
 
+## Credits
+
+Nomad Full ships **Faithful 32x** by the Faithful Team (<https://faithfulpack.net>), under the [Faithful License](https://faithfulpack.net/license). The licence requires this credit, the link to their site and the link to the licence wherever the pack is published (the description of `pack-full/pack.toml` carries them into the `.mrpack`), and forbids paywalls and monetized links. Naturalist's assets are All Rights Reserved: link it from Modrinth only, never put its jar in the overrides.
+
 ## Rerun the calibration
 
 Rerun it whenever the list of structure mods changes, or a Loot Value setting (`loot_value_settings.json` of the Stronghold Map) changes.
