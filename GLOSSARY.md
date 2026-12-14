@@ -62,6 +62,10 @@ _Avoid_: custom mod, our mod
 Mod of the modpack written by others, or treated as such: structure mods, Mob Champions, **Adventurer's Compass**.
 _Avoid_: external mod, dependency
 
+**Nomad Full**:
+Edition of the modpack that adds comfort (performance, shaders, QoL) and gameplay mods that interact with none of its mods; it needs its own server.
+_Avoid_: plus edition, complete edition
+
 **Link**:
 Setting that refers to one mod from another (an item of one in a tag of the other, a value for the other's tables…).
 _Avoid_: integration, compat, bridge
