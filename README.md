@@ -127,7 +127,7 @@ Writes `integration/build/Nomad-<version>.mrpack` and `integration/build/Nomad-F
 
 ## Credits
 
-Nomad Full ships **Faithful 32x** by the Faithful Team (<https://faithfulpack.net>), under the [Faithful License](https://faithfulpack.net/license). The licence requires this credit, the link to their site and the link to the licence wherever the pack is published (the description of `pack-full/pack.toml` carries them into the `.mrpack`), and forbids paywalls and monetized links. Naturalist's assets are All Rights Reserved: link it from Modrinth only, never put its jar in the overrides.
+Nomad Full ships **Faithful 32x** by the Faithful Team (<https://faithfulpack.net>), under the [Faithful License](https://faithfulpack.net/license). The licence requires this credit, the link to their site and the link to the licence wherever the pack is published (the description of `pack-full/pack.toml` carries them into the `.mrpack`), and forbids paywalls and monetized links. It also ships **Complementary Reimagined** by Complementary Development (<https://www.complementary.dev>), under the [Complementary License](https://github.com/ComplementaryDevelopment/ComplementaryReimagined/blob/main/License.txt): added through Modrinth only and never modified, not even a variable; its credit is required once the shader is enabled by default (an Iris config in the overrides), and the description already carries it. Naturalist's assets are All Rights Reserved: link it from Modrinth only, never put its jar in the overrides.
 
 ## Rerun the calibration
 
