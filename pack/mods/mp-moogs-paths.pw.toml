@@ -1,0 +1,13 @@
+name = "MP - Moog's Paths"
+filename = "MoogsPaths-fabric-26.3-1.2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/HDB8pnki/versions/8Ceuis9Z/MoogsPaths-fabric-26.3-1.2.1.jar"
+hash-format = "sha512"
+hash = "c3792c01328e4850ae461d0083c9c218c555c51426329ee8105ee866fac031a35701c2a11427949241b53061ba0ba7d020e5860b2a032d3092b5090832b67dc3"
+
+[update]
+[update.modrinth]
+mod-id = "HDB8pnki"
+version = "8Ceuis9Z"

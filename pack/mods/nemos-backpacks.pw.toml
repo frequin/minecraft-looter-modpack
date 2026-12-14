@@ -1,0 +1,13 @@
+name = "Nemo's Backpacks"
+filename = "nemos-backpacks-26.3-2.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/11U3p7ym/versions/KszXVtcy/nemos-backpacks-26.3-2.1.jar"
+hash-format = "sha512"
+hash = "7b8acbfeb97bdd9b91060156aed8a5bcc6e9da878ff451291c78cd57b5db6f30edef8671b953d2686b8a1ea967e9603927aef757d9f63c01e9e6f0ef8f9311d9"
+
+[update]
+[update.modrinth]
+mod-id = "11U3p7ym"
+version = "KszXVtcy"
