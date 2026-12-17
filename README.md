@@ -57,7 +57,7 @@ The first four were written for Nomad. Fabric API, Moog's Structure Lib and Midn
 
 ## Install
 
-Download `Nomad-<version>.mrpack` or `Nomad-Full-<version>.mrpack` from the [Releases](https://github.com/frequin/minecraft-looter-modpack/releases) page, then import it:
+Download `Nomad-<version>.mrpack` or `Nomad-Full-<version>.mrpack` from the [Releases](https://github.com/frequin/nomad-modpack/releases) page, then import it:
 
 - **Prism Launcher**: Add Instance → Import;
 - **Modrinth App**: import it as a new instance;
