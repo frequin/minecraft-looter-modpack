@@ -4,7 +4,7 @@ Un modpack Minecraft où l'on vit sur la route : pas de base, seulement la proch
 
 **[English](README.md)** · **[Guide du joueur](docs/guide/fr/)** · **[Développement](README.md#development)** (en anglais)
 
-Minecraft Java 26.3 · Fabric · Java 25 · en développement
+Minecraft Java 26.3 · Fabric · Java 25
 
 ## L'idée
 

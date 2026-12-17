@@ -8,7 +8,7 @@ Player documentation: the top of `README.md` (and `README.fr.md`) says what Noma
 
 ### Issue tracker
 
-Issues tracked in GitHub Issues (`frequin/minecraft-looter-modpack`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues tracked in GitHub Issues (`frequin/nomad-modpack`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

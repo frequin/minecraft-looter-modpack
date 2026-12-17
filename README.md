@@ -4,7 +4,7 @@ A Minecraft modpack where you live on the road: no home base, just the next stru
 
 **[Français](README.fr.md)** · **[Player guide](docs/guide/en/)** · **[Development](#development)**
 
-Minecraft Java 26.3 · Fabric · Java 25 · in development
+Minecraft Java 26.3 · Fabric · Java 25
 
 ## The idea
 
