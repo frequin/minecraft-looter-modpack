@@ -3,7 +3,7 @@
     python3 integration/pack.py [--packwiz PATH] [--out-dir DIR]
 
 `pack/` holds the packwiz pack, as `mods/*.pw.toml`: the Third-party Mods found
-on Modrinth, and the House Mods and the Adventurer's Compass fork, pinned to a
+on Modrinth, and the House Mods, pinned to a
 release of their GitHub repository. The other files are added to a copy of it,
 as overrides:
 - `nomad_integration.jar`, built by `build.py`;

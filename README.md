@@ -46,7 +46,7 @@ Nomad comes in two editions that share the same rules.
 | Nemo's Backpacks | backpacks, which can't go into the Capsule |
 | Nemo's Upgrade Templates | smithing templates in the chests of vanilla structures |
 
-The first four were written for Nomad. Fabric API, Moog's Structure Lib and MidnightLib come along as libraries.
+The first five were written for Nomad. Fabric API, Moog's Structure Lib and MidnightLib come along as libraries.
 
 **Nomad Full** adds comfort and gameplay mods that leave Nomad's rules untouched:
 
@@ -73,14 +73,14 @@ Nomad Full ships **Faithful 32x** by the Faithful Team (<https://faithfulpack.ne
 
 Domain vocabulary is in [GLOSSARY.md](GLOSSARY.md); the original umbrella spec (in French) is in [docs/spec/README.md](docs/spec/README.md).
 
-The four House Mods each have their own repository: [shared-max-hearts](https://github.com/frequin/shared-max-hearts), [death-capsule](https://github.com/frequin/death-capsule), [respawn-memory](https://github.com/frequin/respawn-memory) and [stronghold-map](https://github.com/frequin/stronghold-map). This repository holds the modpack itself and its **Integration Layer**: every Link between mods that ignore each other. Its decisions are in [docs/adr/](docs/adr/).
+The five House Mods each have their own repository: [shared-max-hearts](https://github.com/frequin/shared-max-hearts), [death-capsule](https://github.com/frequin/death-capsule), [respawn-memory](https://github.com/frequin/respawn-memory), [stronghold-map](https://github.com/frequin/stronghold-map) and [adventurers-compass](https://github.com/frequin/adventurers-compass). This repository holds the modpack itself and its **Integration Layer**: every Link between mods that ignore each other. Its decisions are in [docs/adr/](docs/adr/).
 
 ### Layout
 
 ```
 GLOSSARY.md
 docs/adr/                 # decisions of the Integration Layer
-docs/reference/           # default configs and loot tables of Third-party Mods, as the mods write them
+docs/reference/           # default configs and loot tables of mods, as the mods write them
 docs/spec/                # umbrella spec and frozen copies of the House Mods' specs (French)
 integration/
   nomad_integration/      # sources of the resource-only jar (fabric.mod.json, data/)
@@ -193,7 +193,7 @@ python3 integration/pack.py [--out-dir DIR]
 
 Writes `integration/build/Nomad-<version>.mrpack` and `integration/build/Nomad-Full-<version>.mrpack`, to import in Prism Launcher (**Add Instance → Import**) or the Modrinth App, or to install as a server with `mrpack-install`. To publish them, bump `version` in `pack/pack.toml` and `pack-full/pack.toml`, then push the tag `v<version>`: the `Release` workflow (`.github/workflows/release.yml`) checks that the tag matches the version, runs the tests, exports both packs and attaches them to a GitHub release. Needs [packwiz](https://packwiz.infra.link/) (`go install github.com/packwiz/packwiz@latest`; found on the `PATH` or in `~/go/bin`).
 
-`pack/` is a packwiz pack holding every mod of Nomad, each pinned to a version (`pack/mods/*.pw.toml`). Third-party Mods come from Modrinth: add one with `packwiz modrinth add <slug>` from `pack/`. The four House Mods and the Adventurer's Compass fork (`frequin/adventurers-compass`) come from the releases of their GitHub repository, pinned to a tag: add one with `packwiz github add frequin/<repo>` from `pack/`, move to a newer release with `packwiz update <name>`. Their jars are therefore downloaded by the launcher, like Modrinth's; Modrinth itself only accepts packs whose files it hosts, so publishing Nomad on Modrinth would require publishing the House Mods there first. `pack.py` copies `pack/` into `integration/build/pack/`, adds the freshly built `nomad_integration.jar` and the files of `integration/config/` as overrides, then runs `packwiz refresh` and `packwiz modrinth export` there.
+`pack/` is a packwiz pack holding every mod of Nomad, each pinned to a version (`pack/mods/*.pw.toml`). Third-party Mods come from Modrinth: add one with `packwiz modrinth add <slug>` from `pack/`. The five House Mods come from the releases of their GitHub repository, pinned to a tag: add one with `packwiz github add frequin/<repo>` from `pack/`, move to a newer release with `packwiz update <name>`. Their jars are therefore downloaded by the launcher, like Modrinth's; Modrinth itself only accepts packs whose files it hosts, so publishing Nomad on Modrinth would require publishing the House Mods there first. `pack.py` copies `pack/` into `integration/build/pack/`, adds the freshly built `nomad_integration.jar` and the files of `integration/config/` as overrides, then runs `packwiz refresh` and `packwiz modrinth export` there.
 
 **Nomad Full** adds to Nomad comfort mods (performance, shaders, QoL) and gameplay mods that interact with none of Nomad's mods; a mod that does goes into `pack/` ([0005](docs/adr/0005-nomad-full-is-an-overlay-of-the-modpack.md)). Its gameplay mods are server-side too: a Nomad Full world needs a Nomad Full server. `pack-full/` holds only these additions: add one with `packwiz modrinth add <slug>` from `pack-full/` (shaderpacks land in `pack-full/shaderpacks/`, resource packs in `pack-full/resourcepacks/`; remove any dependency packwiz adds that `pack/` already has), and keep `version`, `minecraft` and `fabric` of `pack-full/pack.toml` equal to those of `pack/pack.toml`. `pack.py` copies the staged Nomad into `integration/build/pack-full/` and copies the files of `pack-full/` over it, `pack.toml` included, before exporting.
 

@@ -55,11 +55,11 @@ Settings of the modpack that link together mods that ignore each other.
 _Avoid_: glue mod, common library
 
 **House Mod**:
-One of the four mods written for the modpack: **Max Hearts** (`shared_max_hearts`), **Capsule** (`death_capsule`), **Respawn Memory** (`respawn_memory`), **Stronghold Map** (`stronghold_map`).
+One of the five mods written for the modpack: **Max Hearts** (`shared_max_hearts`), **Capsule** (`death_capsule`), **Respawn Memory** (`respawn_memory`), **Stronghold Map** (`stronghold_map`), **Adventurer's Compass** (`adventurerscompass`).
 _Avoid_: custom mod, our mod
 
 **Third-party Mod**:
-Mod of the modpack written by others, or treated as such: structure mods, Mob Champions, **Adventurer's Compass**.
+Mod of the modpack written by others: structure mods, Mob Champions.
 _Avoid_: external mod, dependency
 
 **Nomad Full**:

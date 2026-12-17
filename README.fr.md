@@ -46,7 +46,7 @@ Nomad existe en deux éditions qui partagent les mêmes règles.
 | Nemo's Backpacks | des sacs à dos, qui ne rentrent pas dans la Capsule |
 | Nemo's Upgrade Templates | des modèles de forge dans les coffres des structures vanilla |
 
-Les quatre premiers ont été écrits pour Nomad. Fabric API, Moog's Structure Lib et MidnightLib les accompagnent comme bibliothèques.
+Les cinq premiers ont été écrits pour Nomad. Fabric API, Moog's Structure Lib et MidnightLib les accompagnent comme bibliothèques.
 
 **Nomad Full** ajoute des mods de confort et de jeu qui ne touchent pas aux règles de Nomad :
 

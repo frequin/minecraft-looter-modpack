@@ -9,7 +9,7 @@ from tests.helpers import ROOT
 sys.path.insert(0, str(ROOT / "integration"))
 import pack  # noqa: E402
 
-# The House Mods and the Adventurer's Compass fork, released on GitHub only.
+# The House Mods, released on GitHub only.
 HOUSE_MODS = ("shared-max-hearts", "death-capsule", "respawn-memory",
               "stronghold-map", "adventurers-compass")
 
