@@ -1,6 +1,6 @@
 name = "Nomad Full"
 author = "Florent Requin"
-version = "0.1.0"
+version = "1.0.0"
 description = "Nomad plus comfort and independent gameplay mods. Textures: Faithful 32x by the Faithful Team (https://faithfulpack.net), under the Faithful License (https://faithfulpack.net/license). Shaders: Complementary Reimagined by Complementary Development (https://www.complementary.dev)."
 pack-format = "packwiz:1.1.0"
 
